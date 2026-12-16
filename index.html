@@ -1485,5 +1485,160 @@ document.head.insertAdjacentHTML('beforeend',`<link rel="icon" href="data:image/
 cuShell();
 route();
 </script>
+<!-- ป๊อปอัปเฝ้าระวังฝุ่น PM2.5 (กระจกเบลอ / glassmorphism) -->
+<style>
+#pm{margin:auto;padding:0;border:1px solid rgba(255,255,255,.7);border-radius:28px;width:min(46rem,calc(100% - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:hidden;text-align:left;--g:#4c4958;color:var(--ink);font-family:'Noto Sans Thai',Prompt,system-ui,sans-serif;line-height:1.55;
+ background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.46) 52%,rgba(255,255,255,.62));
+ -webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);
+ box-shadow:0 44px 90px -34px rgba(44,24,60,.6),0 10px 26px -14px rgba(44,24,60,.35),inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.22)}
+#pm[open]{display:flex;flex-direction:column;animation:pmIn .55s cubic-bezier(.2,.8,.2,1) both}
+#pm::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.6) 0,rgba(255,255,255,0) 30%),radial-gradient(70% 45% at 100% 0,rgba(243,198,215,.5),transparent 70%)}
+#pm::backdrop{background:radial-gradient(65vmax 55vmax at 10% 6%,rgba(255,170,205,.7),transparent 62%),radial-gradient(60vmax 50vmax at 94% 94%,rgba(150,140,245,.62),transparent 62%),radial-gradient(40vmax 35vmax at 80% 8%,rgba(255,206,160,.4),transparent 65%),rgba(40,28,56,.2);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+#pm[open]::backdrop{animation:pmFd .45s both}
+#pm.out{animation:pmOut .22s ease-in both}#pm.out::backdrop{animation:pmFo .22s both}
+html:has(#pm[open]){overflow:hidden}
+#pm .pm-pb,#pm .pm-pf{position:relative}
+#pm .pm-pb{overflow:auto;padding:24px 24px 18px;scrollbar-width:thin;scrollbar-color:rgba(101,99,110,.4) transparent;overscroll-behavior:contain}
+#pm .pm-bdg{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 10px;border-radius:99px;font-size:.78rem;font-weight:500;color:var(--rose2);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 12px -8px rgba(44,24,60,.4)}
+#pm .pm-pls{width:9px;height:9px;border-radius:50%;background:#e0483b;animation:pmPl 1.8s ease-out infinite}
+#pm h2{font-size:clamp(1.4rem,5vw,1.85rem);font-weight:600;line-height:1.4;margin:10px 0 2px}
+#pm .pm-sub{font-size:.85rem;color:#3d3a48;min-height:1.6em}
+#pm .pm-al{--c:#77748a;display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:20px;border:1px solid var(--cb,rgba(255,255,255,.8));background:linear-gradient(var(--ca,transparent),var(--ca,transparent)),rgba(255,255,255,.58);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);transition:background .5s,border-color .5s}
+#pm .pm-ai{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--f,#fff);transition:background .5s}
+#pm .pm-ai svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pm .pm-at{display:block;font-weight:600;font-size:.98rem;line-height:1.5}
+#pm .pm-ad{display:block;font-size:.88rem;color:#46434f;margin-top:2px}
+#pm .pm-gr{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0;padding:0}
+#pm .pm-t{--c:#b9b6c4;position:relative;display:flex;flex-direction:column;gap:2px;min-width:0;padding:12px 14px;border-radius:18px;background:linear-gradient(var(--ca,transparent),var(--ca,transparent)),rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 18px -12px rgba(44,24,60,.4);animation:pmUp .5s both;animation-delay:calc(var(--n,0)*40ms + 160ms)}
+#pm .pm-t.pm-hot{border-color:var(--cb)}
+#pm .pm-nm{font-size:.84rem;font-weight:500;color:var(--g);line-height:1.4;overflow-wrap:anywhere}
+#pm .pm-vr{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:auto;padding-top:2px;line-height:1.25}
+#pm .pm-v{font-size:1.75rem;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+#pm .pm-lv{align-self:flex-start;margin-top:2px;padding:2px 10px;border-radius:12px;font-size:.72rem;font-weight:600;line-height:1.4;background:var(--c);color:var(--f,var(--ink))}
+#pm .pm-br{height:5px;margin-top:7px;border-radius:4px;background:rgba(101,99,110,.16);overflow:hidden}
+#pm .pm-br span{display:block;height:100%;width:var(--w,0);border-radius:4px;background:var(--c);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+#pm .pm-p10{font-size:.72rem;color:var(--g);font-variant-numeric:tabular-nums;white-space:nowrap}
+#pm .pm-t.pm-na .pm-v{color:#8b8899}
+#pm .pm-sh{display:block;border-radius:8px;height:1.1rem;background:linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,.85),rgba(255,255,255,.25)) 0 0/200% 100%;animation:pmSh 1.3s linear infinite}
+#pm .pm-sh.pm-sa{width:62%;height:1.8rem;margin-top:6px}#pm .pm-sh.pm-sb{width:80%;margin-top:6px}
+#pm .pm-lg{margin-top:14px;border-radius:18px;background:rgba(255,255,255,.46);border:1px solid rgba(255,255,255,.7)}
+#pm .pm-lg summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;cursor:pointer;list-style:none;font-size:.9rem;font-weight:600}
+#pm .pm-lg summary::-webkit-details-marker{display:none}
+#pm .pm-lg summary::after{content:"";flex:none;width:8px;height:8px;margin-right:3px;border:solid var(--rose2);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .25s}
+#pm .pm-lg[open] summary::after{transform:rotate(-135deg)}
+#pm .pm-lg ul{list-style:none;margin:0;padding:0 16px 8px}
+#pm .pm-lg li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid rgba(101,99,110,.14);font-size:.84rem;line-height:1.5}
+#pm .pm-dt{flex:none;width:12px;height:12px;margin-top:.35em;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgba(255,255,255,.6)}
+#pm .pm-lg li span:last-child{color:#46434f}#pm .pm-lg li b{display:block;color:var(--ink);font-weight:600}
+#pm .pm-src{margin:14px 0 0;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.5);font-size:.78rem;line-height:1.7;color:#3d3a48}
+#pm .pm-src a{color:#8a2d50;text-decoration:underline;text-underline-offset:2px}
+#pm .pm-pf{display:flex;justify-content:center;padding:14px 24px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.3)}
+#pm .btn{min-width:min(100%,280px);min-height:48px;font-size:1rem;background:linear-gradient(135deg,#c9507a,#9d3558);box-shadow:0 12px 24px -12px rgba(157,53,88,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+#pm .btn:hover{background:linear-gradient(135deg,#d25c86,#a93b61)}
+#pm .btn:focus-visible{outline:2px solid #fff;outline-offset:0;box-shadow:0 0 0 5px rgba(184,68,109,.45),0 12px 24px -12px rgba(157,53,88,.9)}
+@media(max-width:620px){#pm .pm-pb{padding:20px 16px 14px}#pm .pm-pf{padding-inline:16px}#pm h2{font-size:1.32rem}#pm .pm-al{padding:12px 14px;gap:10px}#pm .pm-ai{width:30px;height:30px}#pm .pm-at{font-size:.92rem}#pm .pm-ad{font-size:.82rem}#pm .pm-gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:340px){#pm .pm-gr{grid-template-columns:1fr}}
+@keyframes pmIn{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@keyframes pmOut{to{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes pmFd{from{opacity:0}}@keyframes pmFo{to{opacity:0}}
+@keyframes pmUp{from{opacity:0;transform:translateY(10px)}}
+@keyframes pmSh{to{background-position:-200% 0}}
+@keyframes pmPl{0%{box-shadow:0 0 0 0 rgba(224,72,59,.55)}100%{box-shadow:0 0 0 9px rgba(224,72,59,0)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#pm{background:rgba(255,255,255,.93)}#pm::backdrop{background:rgba(34,26,46,.72)}}
+@media(prefers-reduced-transparency:reduce){#pm{background:rgba(255,255,255,.96);-webkit-backdrop-filter:none;backdrop-filter:none}#pm::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(34,26,46,.7)}}
+</style>
+<dialog id="pm" aria-labelledby="pmh" aria-describedby="pms">
+<div class="pm-pb">
+ <span class="pm-bdg"><span class="pm-pls"></span><span id="pmb"></span></span>
+ <h2 id="pmh"></h2>
+ <p class="pm-sub" id="pmt"></p>
+ <div class="pm-al" id="pms" role="status"></div>
+ <ul class="pm-gr" id="pml"></ul>
+ <details class="pm-lg"><summary id="pmc"></summary><ul id="pmg"></ul></details>
+ <p class="pm-src" id="pmn"></p>
+</div>
+<div class="pm-pf"><button type="button" class="btn" id="pmx" autofocus></button></div>
+</dialog>
+<script>
+(()=>{
+const d=document.getElementById('pm'),$=i=>document.getElementById(i);
+if(!d||typeof d.showModal!='function')return;
+const en=typeof LANG!='undefined'&&LANG=='en',k=en?1:0;
+/* สลับภาษา (รีโหลดหน้า) ไม่ต้องเด้งป๊อปอัปซ้ำ */
+let skip=0;try{skip=sessionStorage.getItem('pmSkip');sessionStorage.removeItem('pmSkip')}catch{}
+const lg=$('lg');if(lg&&lg.onclick){const o=lg.onclick;lg.onclick=function(e){try{sessionStorage.setItem('pmSkip','1')}catch{}return o.call(this,e)}}
+if(skip)return;
+
+/* ข้อความ 2 ภาษา [ไทย, English] */
+const X={
+ bdg:['คุณภาพอากาศล่าสุด','Latest air quality'],
+ ttl:['เฝ้าระวังฝุ่น PM2.5 ในประเทศไทย','PM2.5 watch across Thailand'],
+ load:['กำลังดึงข้อมูลล่าสุด…','Fetching the latest data…'],
+ ok:['ทุกพื้นที่ที่แสดงอยู่ในเกณฑ์มาตรฐาน (ไม่เกิน 37.5 มคก./ลบ.ม.)','All listed areas are within the standard (≤ 37.5 µg/m³)'],
+ adv:['คำแนะนำ','Advice'],
+ crit:['เกณฑ์เฝ้าระวัง (ค่าเฉลี่ย 24 ชั่วโมง, มคก./ลบ.ม.)','Alert levels (24-hour average, µg/m³)'],
+ fail:['ดึงข้อมูลค่าฝุ่นไม่สำเร็จ โปรดตรวจสอบค่าล่าสุดที่ Air4Thai ด้านล่าง','Could not load the dust data. Please check the latest values at Air4Thai below.'],
+ enter:['เข้าสู่เว็บไซต์','Enter website'],
+ note:['ตัวเลขเป็นค่าประมาณจากแบบจำลอง CAMS ผ่าน <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> ไม่ใช่ค่าจากสถานีตรวจวัด โปรดตรวจค่าทางการที่ <a href="http://air4thai.pcd.go.th/" target="_blank" rel="noopener">Air4Thai กรมควบคุมมลพิษ</a>','Figures are model estimates (CAMS via <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>), not station readings. Check official values at <a href="http://air4thai.pcd.go.th/" target="_blank" rel="noopener">Air4Thai (Pollution Control Department)</a>.']
+};
+const t=s=>X[s][k];
+const warn=(o,n)=>en?`Warning: ${o} of ${n} areas exceed the standard (37.5 µg/m³)`:`คำเตือน: ${o} จาก ${n} พื้นที่มีค่าฝุ่นเกินมาตรฐาน (37.5 มคก./ลบ.ม.)`;
+const upd=s=>en?`24-hour average (µg/m³) · data up to ${s}`:`ค่าเฉลี่ย 24 ชั่วโมง (มคก./ลบ.ม.) · ข้อมูลถึง ${s} น.`;
+
+/* เกณฑ์ PM2.5 เฉลี่ย 24 ชม. ของกรมควบคุมมลพิษ: m=ค่าสูงสุดของช่วง, c=สีพื้น, f=สีตัวอักษรบนสีพื้น */
+const LV=[
+ {m:15,c:'#3bccff',f:'#06293a',n:['ดีมาก','Very good'],r:['0–15.0','0–15.0'],a:['ทำกิจกรรมได้ตามปกติ','Normal activities.']},
+ {m:25,c:'#5cb85c',f:'#0d2a10',n:['ดี','Good'],r:['15.1–25.0','15.1–25.0'],a:['ทำกิจกรรมได้ตามปกติ กลุ่มเสี่ยงสังเกตอาการ','Normal activities; sensitive groups should watch for symptoms.']},
+ {m:37.5,c:'#f5c400',f:'#2e2500',n:['ปานกลาง','Moderate'],r:['25.1–37.5','25.1–37.5'],a:['สังเกตอาการ กลุ่มเสี่ยงลดเวลากิจกรรมกลางแจ้ง','Watch for symptoms; sensitive groups should limit time outdoors.']},
+ {m:75,c:'#f57c00',f:'#2a1400',n:['เริ่มมีผลต่อสุขภาพ','Starting to affect health'],r:['37.6–75.0','37.6–75.0'],a:['ลดกิจกรรมกลางแจ้ง สวมหน้ากากกันฝุ่น PM2.5','Reduce outdoor activities and wear a PM2.5 mask.']},
+ {m:Infinity,c:'#d32f2f',f:'#fff',n:['มีผลต่อสุขภาพ','Affects health'],r:['75.1 ขึ้นไป','75.1 and above'],a:['งดกิจกรรมกลางแจ้ง สวมหน้ากากเมื่อจำเป็นต้องออกนอกอาคาร หากมีอาการผิดปกติให้พบแพทย์','Avoid outdoor activities, wear a mask if you must go out, and see a doctor if you feel unwell.']}];
+const lvOf=v=>{const i=LV.findIndex(x=>v<=x.m);return i<0?LV.length-1:i};
+const A=[['กรุงเทพฯ (วิทยาเขตหลัก)','Bangkok (main campus)',13.74,100.56],['นครนายก','Nakhon Nayok',14.2,101.21],['ปราจีนบุรี','Prachin Buri',14.05,101.37],['เชียงใหม่','Chiang Mai',18.79,98.98],['เชียงราย','Chiang Rai',19.91,99.83],['ขอนแก่น','Khon Kaen',16.44,102.83],['อุบลราชธานี','Ubon Ratchathani',15.23,104.86],['กาญจนบุรี','Kanchanaburi',14.02,99.53],['ชลบุรี','Chon Buri',13.36,100.98],['ภูเก็ต','Phuket',7.88,98.39],['หาดใหญ่','Hat Yai',7.01,100.47]];
+const ICO={w:'<svg viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17.2v.01"/></svg>',o:'<svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>',i:'<svg viewBox="0 0 24 24"><path d="M12 8v.01M12 11.5V17"/><circle cx="12" cy="12" r="9"/></svg>'};
+
+/* โครงหน้า */
+$('pmb').textContent=t('bdg');$('pmh').textContent=t('ttl');$('pmc').textContent=t('crit');$('pmn').innerHTML=t('note');$('pmx').innerHTML=t('enter')+'<svg class="i"><use href="#i-arrow"/></svg>';
+$('pmt').textContent=t('load');
+const al=(ic,title,adv,lv)=>{const e=$('pms');
+ if(lv){e.style.setProperty('--c',lv.c);e.style.setProperty('--f',lv.f);e.style.setProperty('--ca',lv.c+'1f');e.style.setProperty('--cb',lv.c+'8c')}
+ e.innerHTML=`<span class="pm-ai">${ICO[ic]}</span><span><span class="pm-at">${title}</span>${adv?`<span class="pm-ad">${adv}</span>`:''}</span>`};
+al('i',t('load'),'');
+$('pmg').innerHTML=LV.map(l=>`<li style="--c:${l.c}"><span class="pm-dt"></span><span><b>${l.n[k]} · ${l.r[k]}</b>${l.a[k]}</span></li>`).join('');
+const gr=$('pml');
+gr.innerHTML=A.map((a,i)=>`<li class="pm-t" style="--n:${i}"><span class="pm-nm">${a[k]}</span><span class="pm-sh pm-sa"></span><span class="pm-sh pm-sb"></span></li>`).join('');
+const tiles=[...gr.children];
+
+/* ปิด: ปุ่ม / Esc / คลิกพื้นหลัง */
+const close=()=>{if(d.classList.contains('out')||!d.open)return;d.classList.add('out');setTimeout(()=>d.close(),230)};
+$('pmx').onclick=close;
+d.addEventListener('cancel',e=>{e.preventDefault();close()});
+d.addEventListener('click',e=>{if(e.target===d)close()});
+d.addEventListener('close',()=>d.classList.remove('out'));
+d.showModal();
+
+/* ดึงค่าฝุ่นเฉลี่ย 24 ชม. ล่าสุด (PM2.5 + PM10) */
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const fill=(li,a,r)=>{
+ if(!r){li.className='pm-t pm-na';li.innerHTML=`<span class="pm-nm">${a[k]}</span><span class="pm-vr"><span class="pm-v">—</span></span>`;return -1}
+ const v=+avg(r.map(x=>x[1])).toFixed(1),q=r.filter(x=>x[2]!=null),p=q.length?Math.round(avg(q.map(x=>x[2]))):null,i=lvOf(v),l=LV[i],hot=v>37.5;
+ li.className='pm-t'+(hot?' pm-hot':'');li.style.setProperty('--c',l.c);li.style.setProperty('--f',l.f);li.style.setProperty('--ca',hot?l.c+'22':'transparent');li.style.setProperty('--cb',l.c+'a6');
+ li.innerHTML=`<span class="pm-nm">${a[k]}</span><span class="pm-vr"><span class="pm-v">${v.toFixed(1)}</span>${p==null?'':`<span class="pm-p10">PM10 · ${p}</span>`}</span><span class="pm-lv">${l.n[k]}</span><span class="pm-br"><span></span></span>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>li.style.setProperty('--w',Math.min(v/100,1)*100+'%')));
+ return v};
+const fail=()=>{tiles.forEach((li,i)=>fill(li,A[i],null));$('pmt').textContent='';al('w',t('fail'),'')};
+const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),9000);
+fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${A.map(a=>a[2])}&longitude=${A.map(a=>a[3])}&hourly=pm2_5,pm10&past_days=1&forecast_days=1&timeformat=unixtime`,{signal:ac.signal})
+.then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{clearTimeout(tm);
+ const now=Date.now()/1000;let last=0,over=0,n=0,worst=-1;
+ A.forEach((a,i)=>{const h=j[i]&&j[i].hourly;let r=null;
+  if(h&&h.time){r=h.time.map((x,q)=>[x,h.pm2_5[q],h.pm10?h.pm10[q]:null]).filter(x=>x[0]<=now&&x[1]!=null).slice(-24);if(!r.length)r=null}
+  const v=fill(tiles[i],a,r);if(v<0)return;
+  n++;last=Math.max(last,r[r.length-1][0]);if(v>37.5)over++;worst=Math.max(worst,lvOf(v))});
+ if(!n)throw 0;
+ $('pmt').textContent=upd(new Date(last*1000).toLocaleString(en?'en-GB':'th-TH',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Bangkok'}));
+ const lv=LV[worst];al(over?'w':'o',over?warn(over,n):t('ok'),`${t('adv')}: ${lv.a[k]}`,over?lv:LV[Math.min(worst,2)])})
+.catch(()=>{clearTimeout(tm);fail()});
+})();
+</script>
 </body>
 </html>
