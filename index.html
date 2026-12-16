@@ -626,6 +626,7 @@ a.fdot{display:inline-block;padding:2px 12px;border-radius:14px;background:var(-
 .pg.fk h3{padding-left:12px;border-left:5px solid var(--fc)}
 .pg.fk ul.q li::before{background:var(--fc)}
 .scht{overflow-x:auto}.scht table{width:100%;min-width:34rem;border-collapse:collapse;text-align:left}.scht th,.scht td{padding:12px 10px;border-bottom:1px solid var(--ln);vertical-align:top;line-height:1.7}.scht th{color:var(--rose2)}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:28px 20px}.kf b{display:block;font-size:2.5rem;line-height:1.3;color:var(--rose2);font-variant-numeric:tabular-nums}.bar{display:block;height:8px;margin-top:4px;background:var(--rose)}
 </style>
 </head>
 <body>
@@ -793,7 +794,7 @@ V.home=()=>{
  <section class="cu bn"><div class="trk bt" id="bt">${B.map(b=>`<a class="bs" href="#/faculties"><img src="${b}" width="1702" height="630" alt="ประชาสัมพันธ์สี่ทิศบูรพา"></a>`).join('')}</div>
  <div class="cw ctl">${AR('bt')}</div></section>
  <section class="cu rk"><div class="cw"><h2>อันดับ 1 คณะนิเทศศาสตร์</h2><p>เรียนจากโปรเจกต์จริง สร้างสรรค์ผลงานสื่อ<br>ที่พร้อมสร้างแรงบันดาลใจให้สังคม</p>
- <div class="bb"><a class="ob" href="#/faculties">รู้จักคณะ${ic('arrow')}</a><a class="ob" href="#" data-soon>ตัวเลขสำคัญ${ic('arrow')}</a></div></div>
+ <div class="bb"><a class="ob" href="#/faculties">รู้จักคณะ${ic('arrow')}</a><a class="ob" href="#/figures">ตัวเลขสำคัญ${ic('arrow')}</a></div></div>
  <div class="trk" id="rk"><div class="cd p">${sh}<h3>บัณฑิตที่ตลาดงาน<br>เลือกก่อน</h3><p>อันดับ 1 ด้านสื่อสารมวลชนของไทย</p>${LG}${pl}<p class="more">ผลงานและบัณฑิตด้านสื่อสารมวลชนที่ได้รับการยอมรับในระดับประเทศ</p></div>
  <div class="cd g"><h3>50 อันดับแรก<br>ของเอเชีย</h3><p>ด้านสื่อและการสื่อสาร</p>${LG}${pl}<p class="more">เครือข่ายความร่วมมือด้านสื่อกับสถาบันชั้นนำในภูมิภาค</p></div>
  <div class="cd l"><h3>สตูดิโอ<br>เต็มรูปแบบ</h3><p>ลงมือผลิตงานจริงตั้งแต่ปีแรก</p>${LG}${pl}<p class="more">ห้องปฏิบัติการสื่อ สตูดิโอ และโปรเจกต์จริงตั้งแต่ปีแรก</p></div>
@@ -1367,6 +1368,32 @@ ${sec(0,'Overview','ภาพรวมทุน',tb(['ทุน','สำหร�
 ${sec(1,'Requirements','ข้อกำหนดของนักศึกษาทุน',`<ol class="crl">${SCG.map((x,n)=>li(n,crb(x))).join('')}</ol>`,'ใช้กับทุกประเภททุน')}
 ${sec(0,'Details','รายละเอียดแต่ละทุน',`<ol class="crl">${SCH.map((x,n)=>li(n,`<h4>${x[0]} (GPAX ${x[1]} ขึ้นไป)</h4><p>${x[2]}</p><h4>คณะที่ใช้ได้</h4><p>${x[3]?x[3].map(fn).join(', '):'ทุกคณะและวิทยาลัย'}</p>${crb(['ระหว่างเรียน',x[4]])}<h4>หลังสำเร็จการศึกษา</h4><p>${x[5]}</p><h4>เส้นทางอาชีพ</h4><p>${x[6]}</p>`)).join('')}</ol>`)}
 ${sec(1,'By faculty','คณะใดให้ทุนบ้าง',tb(['คณะ / วิทยาลัย','ทุนที่ให้'],F.map(f=>[fn(f.id),SCH.filter(x=>!x[3]||x[3].includes(f.id)).map(x=>x[0]+(x[0]=='ทุนโปรแกรมนานาชาติ'?' ('+f.programs.filter(p=>p.intl).map(p=>p.name).join(', ')+')':'')).join(', ')])))}</div>`);usInit()};
+
+/* ---------- ตัวเลขสำคัญ (#/figures) — คำนวณจากข้อมูลคณะ (F) อัตโนมัติ ---------- */
+V.figures=()=>{const P=F.flatMap(f=>f.programs.map(p=>({...p,f}))),n=P.length,N=x=>Math.round(x).toLocaleString('en-US'),pc=(a,b=n)=>Math.round(a/b*100),
+avg=a=>a.reduce((s,x)=>s+x,0)/a.length,med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2},
+rng=a=>{const l=Math.min(...a),h=Math.max(...a);return l==h?N(l):N(l)+'–'+N(h)},bar=(v,t)=>`${v} (${pc(v,t)}%)<span class="bar" style="width:${pc(v,t)}%"></span>`,
+tb=(h,r)=>`<div class="scht rv"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
+sec=(al,a,b,h,c)=>`<section class="sx${al?' al':''}"><div class="uw">${head(a,b,c)}${h}</div></section>`,
+g=Object.keys(G).map(k=>({k,t:G[k],nf:F.filter(f=>f.group==k).length,q:P.filter(p=>p.f.group==k)})),
+top=[...g].sort((a,b)=>b.q.length-a.q.length)[0],H=g.find(x=>x.k=='health'),
+hl=avg(H.q.map(p=>p.total)),ot=avg(P.filter(p=>p.f.group!='health').map(p=>p.total)),
+yr=y=>P.filter(p=>p.years==y).length,intl=P.filter(p=>p.intl).length,
+no=F.filter(f=>!SCH.some(x=>x[3]&&x[3].includes(f.id))),stu=ST[0][1],staff=ST[3][1];
+const K=[[N(stu),'นักศึกษา'],[N(staff),'บุคลากร'],[(stu/staff).toFixed(1),'นักศึกษาต่อบุคลากร 1 คน'],[F.length,'คณะและวิทยาลัย'],[n,'สาขาวิชา'],[N(stu/n),'นักศึกษาเฉลี่ยต่อสาขา'],[intl,'หลักสูตรนานาชาติ'],[BE-UERA[0][0],'ปีนับตั้งแต่ก่อตั้ง']];
+const A=[['โครงสร้างหลักสูตร',`กลุ่ม${top.t}ใหญ่ที่สุด มี ${top.q.length} สาขา (${pc(top.q.length)}%) ส่วนกลุ่ม${H.t}มี ${H.nf} คณะ แต่มี ${H.q.length} สาขา สะท้อนลักษณะคณะวิชาชีพเฉพาะทาง`],
+['ภาระค่าใช้จ่าย',`ค่าใช้จ่ายเฉลี่ยต่อสาขาตลอดหลักสูตรของกลุ่ม${H.t}อยู่ที่ ${N(hl)} บาท คิดเป็น ${(hl/ot).toFixed(1)} เท่าของกลุ่มอื่น (${N(ot)} บาท) จึงเป็นกลุ่มที่ต้องการทุนสนับสนุนมาก`],
+['ระยะเวลาเรียน',`${yr(4)} จาก ${n} สาขา (${pc(yr(4))}%) เป็นหลักสูตร 4 ปี อีก ${n-yr(4)} สาขาใช้เวลา 5–6 ปี ผู้เรียนและผู้รับทุนต้องวางแผนการเงินระยะยาวกว่า`],
+['ความเป็นนานาชาติ',`มีหลักสูตรนานาชาติ ${intl} สาขา (${(intl/n*100).toFixed(1)}%) กลุ่มที่ยังไม่มีคือ ${g.filter(x=>!x.q.some(p=>p.intl)).map(x=>x.t).join(', ')} จึงเป็นโอกาสในการขยายหลักสูตร`],
+['การกระจายทุน',`${F.length-no.length} จาก ${F.length} คณะมีทุนเฉพาะสาย คณะที่ยังไม่มีคือ ${no.map(f=>f.th).join(', ')} ซึ่งอาจพิจารณาเพิ่มทุนในอนาคต`]];
+mount(`<div class="us">${hero('Key Figures','ตัวเลขสำคัญ','ภาพรวมและบทวิเคราะห์ของมหาวิทยาลัยสี่ทิศบูรพา คำนวณจากข้อมูลหลักสูตรและค่าเล่าเรียนในระบบ',1)}
+${sec(0,'Overview','ภาพรวม',`<div class="kf rv">${K.map(k=>`<div><b>${k[0]}</b>${k[1]}</div>`).join('')}</div>`)}
+${sec(1,'Analysis','บทวิเคราะห์',`<ol class="crl">${A.map((a,i)=>`<li class="rv"><span class="no">${String(i+1).padStart(2,'0')}</span><div><h4>${a[0]}</h4><p>${a[1]}</p></div></li>`).join('')}</ol>`)}
+${sec(0,'Programs','สาขาวิชาตามกลุ่ม',tb(['กลุ่ม','คณะ','สัดส่วนสาขา'],g.map(x=>[x.t,x.nf,bar(x.q.length,n)])))}
+${sec(1,'Tuition','ค่าเล่าเรียนต่อภาค (บาท)',tb(['กลุ่ม','ต่ำสุด','มัธยฐาน','สูงสุด'],g.map(x=>{const a=x.q.map(p=>p.fee);return[x.t,N(Math.min(...a)),N(med(a)),N(Math.max(...a))]})))}
+${sec(0,'Duration','ระยะเวลาหลักสูตร',tb(['ระยะเวลา','สัดส่วนสาขา'],[4,5,6].map(y=>[y+' ปี',bar(yr(y),n)])))}
+${sec(1,'Growth','การเติบโตของคณะตามยุค',tb(['ยุค','ช่วง พ.ศ.','คณะที่ก่อตั้ง'],UERA.map(e=>[e[2],e[0]+'–'+e[1],bar(F.filter(f=>UFY[f.id][0]>=e[0]&&UFY[f.id][0]<=e[1]).length,F.length)])))}
+${sec(0,'By faculty','ข้อมูลรายคณะ',tb(['คณะ / วิทยาลัย','ก่อตั้ง','สาขา','ปี','บาท/ภาค','ตลอดหลักสูตร (บาท)'],F.map(f=>[`<a href="#/f/${f.id}">${f.th}</a>`,UFY[f.id][0],f.programs.length,[...new Set(f.programs.map(p=>p.years))].join(', '),rng(f.programs.map(p=>p.fee)),rng(f.programs.map(p=>p.total))])))}</div>`);usInit()};
 
 V.commrules=()=>{let n=0;mount(`<div class="us">
  ${hero('Community Rules','กฎระเบียบ|คอมมูนิตี้','ข้อตกลงร่วมกันของผู้เล่นทุกคนในคอมมูนิตี้สี่ทิศบูรพา เรียงตามลำดับความสำคัญ เพื่อให้ทุกคนเล่นด้วยกันได้อย่างสบายใจและปลอดภัย',1)}
