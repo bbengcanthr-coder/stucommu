@@ -615,6 +615,10 @@ footer.cf{padding-bottom:calc(env(safe-area-inset-bottom) + 32px)}
 .crl>li.nt{display:block;margin:16px 0;padding:4px 0 4px 18px;border:0;border-left:2px solid var(--rose)}
 .crl>li.nt p{font-weight:500;color:var(--rose2)}
 @media(max-width:640px){.crl>li{grid-template-columns:2.6rem minmax(0,1fr);gap:0 10px;padding:18px 0}.crl .no{font-size:1.3rem}}
+/* ---------- สีประจำคณะ (ตัวแปร --fc ถูกกำหนดจาก FC) ---------- */
+.fk .t b::before,.fdot::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--fc);vertical-align:.06em}
+.pg.fk>h2::before{content:"";display:block;width:44px;height:6px;margin-bottom:12px;border-radius:3px;background:var(--fc)}
+.pg.fk ul.q li::before{background:var(--fc)}
 </style>
 </head>
 <body>
@@ -669,6 +673,9 @@ const API_URL='https://script.google.com/macros/s/AKfycbzRMxtW1nZaYZRy7_AGmpUE3b
 const AUTH_OPEN=false;
 const D=JSON.parse(document.getElementById('d').textContent),F=D.faculties;
 const G={social:'สังคมศาสตร์และธุรกิจ',scitech:'วิทยาศาสตร์และเทคโนโลยี',arts:'ศิลปะและการออกแบบ',health:'วิทยาศาสตร์สุขภาพ'};
+/* สีประจำคณะ — คีย์ = รหัสคณะ แก้สีได้ที่นี่ที่เดียว */
+const FC={comm:'#EC7A2F',bus:'#243E8F',law:'#7B1E3A',psy:'#A596E0',hum:'#B8793A',eng:'#C23B32',sci:'#F0B90B',forest:'#6C9A2F',dt:'#5046D6',avi:'#8A94A6',arch:'#3A3A44',fa:'#C2358A',med:'#1E7B4E',dent:'#7E4BB8',vet:'#3F8FE0',nurse:'#E58BAE',pharm:'#14A38B',ahs:'#1FA9C9'};
+const fcs=id=>FC[id]?` style="--fc:${FC[id]}"`:'';
 const BR=['ค่าเล่าเรียน','ค่าบำรุงการศึกษา','ค่าห้องปฏิบัติการ สตูดิโอ และภาคสนาม','ค่าบริการห้องสมุดและระบบออนไลน์','ค่ากิจกรรมนักศึกษา','ค่าประกันอุบัติเหตุและสุขภาพ'],BC=['#b8446d','#65636e','#e48fb0','#a5a2ad','#f3cad9','#d3d1d8'];
 const SC=[['ข้อมูลส่วนตัว',[['prefix','คำนำหน้า','s',['นาย','นาง','นางสาว']],['firstTh','ชื่อ (ไทย)'],['lastTh','นามสกุล (ไทย)'],['firstEn','First name'],['lastEn','Last name'],['gender','เพศ','s',['ชาย','หญิง','อื่น ๆ']],['dob','วันเกิด','d'],['age','อายุ (คำนวณจากวันเกิด)','a'],['height','ส่วนสูง (ซม.)','n'],['weight','น้ำหนัก (กก.)','n'],['marital','สถานภาพ','s',['โสด','สมรส','หย่าร้าง','หม้าย','อื่น ๆ']],['nation','สัญชาติ'],['religion','ศาสนา'],['blood','หมู่เลือด','s',['A','B','AB','O']]]],
 ['ประวัติการศึกษา',[['school','สถานศึกษาเดิม'],['schoolProv','จังหวัดของสถานศึกษา'],['track','ประเภทหลักสูตร','s',['ม.6 สายสามัญ','ปวช.','กศน.','GED','โรงเรียนต่างประเทศ']],['gpax','เกรดเฉลี่ยสะสม (GPAX)','n']]],
@@ -796,10 +803,10 @@ V.faculties=()=>{mount(`<section class="wrap pg"><h2>คณะและหลั
  <div class="chips"><span class="chip" data-grp="">ทั้งหมด</span>${Object.entries(G).map(([k,v])=>`<span class="chip" data-grp="${k}">${v}</span>`).join('')}</div><div id="lst" class="list g2"></div></section>`);fill()};
 function fill(){const q=S.q.toLowerCase();document.querySelectorAll('.chip[data-grp]').forEach(c=>c.classList.toggle('on',c.dataset.grp===S.grp&&c.tagName=='SPAN'));
  const fs=F.filter(f=>(!S.grp||f.group==S.grp)&&(!q||f.th.toLowerCase().includes(q)||f.en.toLowerCase().includes(q)||f.programs.some(p=>(p.name+' '+(EN[p.name]||'')).toLowerCase().includes(q))));
- $('#lst').innerHTML=fs.map(f=>`<a class="card glass" href="#/f/${f.id}"><div class="t"><b>${E(f.th)}</b>${ic('arrow')}</div><div class="m"><span>${f.programs.length} สาขา</span><span>${fr(f)}</span><span>${Math.max(...f.programs.map(p=>p.years))} ปี</span></div>
+ $('#lst').innerHTML=fs.map(f=>`<a class="card glass fk"${fcs(f.id)} href="#/f/${f.id}"><div class="t"><b>${E(f.th)}</b>${ic('arrow')}</div><div class="m"><span>${f.programs.length} สาขา</span><span>${fr(f)}</span><span>${Math.max(...f.programs.map(p=>p.years))} ปี</span></div>
  ${q?`<div class="m">${f.programs.filter(p=>(p.name+' '+(EN[p.name]||'')).toLowerCase().includes(q)).slice(0,2).map(p=>E(p.name)).join(' · ')}</div>`:''}</a>`).join('')||'<p class="mut">ไม่พบรายการที่ตรงกับคำค้น</p>'}
 V.f=id=>{const f=F.find(x=>x.id==id);if(!f)return location.hash='#/faculties';
- mount(`<section class="wrap pg"><a class="back" href="#/faculties">${ic('back')}คณะทั้งหมด</a><h2>${E(f.th)}</h2><small>${E(f.en)}</small><p style="margin-top:12px">${E(f.desc)}</p>
+ mount(`<section class="wrap pg fk"${fcs(f.id)}><a class="back" href="#/faculties">${ic('back')}คณะทั้งหมด</a><h2>${E(f.th)}</h2><small>${E(f.en)}</small><p style="margin-top:12px">${E(f.desc)}</p>
  <dl class="kv"><div class="glass"><dt>จำนวนสาขา</dt><dd>${f.programs.length}</dd></div><div class="glass"><dt>ค่าเทอม</dt><dd>${fr(f)}</dd></div><div class="glass"><dt>หน่วยกิตตลอดหลักสูตร</dt><dd>${E(f.credits)}</dd></div></dl>
  <a class="btn" href="#/me/apply" data-pre="${F.indexOf(f)}">สมัครคณะนี้${ic('arrow')}</a>
  <h3>คุณสมบัติผู้เข้าศึกษา</h3><ul class="q">${f.quals.map(x=>`<li>${E(x)}</li>`).join('')}</ul>
@@ -814,7 +821,7 @@ V.intl=()=>{const L=F.flatMap(f=>f.programs.filter(p=>p.intl).map(p=>[f,p])),P=L
  mount(`<section class="wrap pg"><a class="back" href="#/">${ic('back')}หน้าแรก</a><h2>โปรแกรมนานาชาติ</h2><small>International Programs</small>
  ${L.length?`<p style="margin-top:12px">รวมหลักสูตรนานาชาติทั้งหมดของมหาวิทยาลัย แยกตามคณะ กดที่หลักสูตรเพื่อดูค่าใช้จ่ายและรายวิชา</p>
  <dl class="kv"><div class="glass"><dt>จำนวนหลักสูตร</dt><dd>${L.length}</dd></div><div class="glass"><dt>ค่าเทอม</dt><dd>${fr({programs:P})}</dd></div><div class="glass"><dt>ระยะเวลาเรียน</dt><dd>${Math.max(...P.map(p=>p.years))} ปี</dd></div></dl>
- <div class="list">${L.map(([f,p])=>`<div><small style="display:block;margin:0 0 6px 4px"><a href="#/f/${f.id}">${E(f.th)}</a></small>${PR(f,p)}<div style="margin-top:10px"><a class="btn s" href="#/me/apply" data-pre="${F.indexOf(f)}">สมัครคณะนี้${ic('arrow')}</a></div></div>`).join('')}</div>`:'<p class="mut" style="margin-top:12px">ยังไม่มีหลักสูตรนานาชาติ</p>'}</section>`)};
+ <div class="list">${L.map(([f,p])=>`<div><small style="display:block;margin:0 0 6px 4px"><a class="fdot"${fcs(f.id)} href="#/f/${f.id}">${E(f.th)}</a></small>${PR(f,p)}<div style="margin-top:10px"><a class="btn s" href="#/me/apply" data-pre="${F.indexOf(f)}">สมัครคณะนี้${ic('arrow')}</a></div></div>`).join('')}</div>`:'<p class="mut" style="margin-top:12px">ยังไม่มีหลักสูตรนานาชาติ</p>'}</section>`)};
 const auth=r=>{mount(`<section class="wrap pg"><form class="auth glass" data-f="auth" data-m="${r?'r':'l'}"><h2>${r?'สร้างบัญชีผู้สมัคร':'เข้าสู่ระบบ'}</h2><div class="fg">
  ${r?`<label>คำนำหน้า<select name="prefix" required><option value="">เลือก</option><option>นาย</option><option>นาง</option><option>นางสาว</option></select></label><label>ชื่อ<input name="firstTh" required></label><label>นามสกุล<input name="lastTh" required></label>`:''}
  <label>อีเมล<input name="email" type="email" autocomplete="email" required></label>
@@ -1366,7 +1373,7 @@ const xHTML=()=>{
    <div class="exb rv"><div class="cbh"><h3>${t.vp}</h3><em>${n} ${t.u}</em></div>
     <ul class="exl">${U.oDiv.map(([d],i)=>li(UEN?'Vice President, '+E(d):'รองอธิการบดี<wbr>'+T(d),UX.vp[i]||tbd)).join('')}</ul></div>
    ${GK.map(k=>{const fs=F.filter(f=>f.group==k);return`<div class="exb rv"><div class="cbh"><h3>${UEN?GE[k]:T(G[k].replace(/และ/,'|และ'))}</h3>${UEN?'':`<span class="mo">${GE[k]}</span>`}<em>${fs.length} ${t.u}</em></div>
-    <ul class="exl">${fs.map(f=>li(`<a href="#/f/${f.id}">${UEN?'Dean, '+E(f.en):'คณบดี<wbr>'+FN(f.th)}</a>`,UX.dean[f.id]||tbd)).join('')}</ul></div>`}).join('')}
+    <ul class="exl">${fs.map(f=>li(`<a class="fdot"${fcs(f.id)} href="#/f/${f.id}">${UEN?'Dean, '+E(f.en):'คณบดี<wbr>'+FN(f.th)}</a>`,UX.dean[f.id]||tbd)).join('')}</ul></div>`}).join('')}
   </div></div></section>`};
 
 /* ---------- ผังองค์กร (ชื่อหน่วยงาน ไล่ระดับลงมาแบบแผนผังต้นไม้) ---------- */
@@ -1379,7 +1386,7 @@ V.org=()=>{const h=U.oHero,GK=Object.keys(G);
    ${node(U.oTop[1][1],U.oTop[1][0],'top k')}<div class="ol"><span class="os">${T(U.oSide[1])}</span></div></div>
   <div class="og a"><ul class="oc" style="--n:${U.oDiv.length}">${U.oDiv.map(([d,us])=>`<li>${node(U.oVp,d)}<ul class="ou">${us.map(u=>`<li>${T(u)}</li>`).join('')}</ul></li>`).join('')}</ul></div>
   <div class="og b">${node(U.oFac[1],U.oFac[0],'mid')}<div class="ol s"></div>
-   <ul class="oc" style="--n:${GK.length}">${GK.map(k=>`<li>${node(U.oFac[2],UEN?GE[k]:G[k].replace(/และ/,'|และ'))}<ul class="ou">${F.filter(f=>f.group==k).map(f=>`<li><a href="#/f/${f.id}">${UEN?E(f.en):FN(f.th)}</a></li>`).join('')}</ul></li>`).join('')}</ul></div>
+   <ul class="oc" style="--n:${GK.length}">${GK.map(k=>`<li>${node(U.oFac[2],UEN?GE[k]:G[k].replace(/และ/,'|และ'))}<ul class="ou">${F.filter(f=>f.group==k).map(f=>`<li><a class="fdot"${fcs(f.id)} href="#/f/${f.id}">${UEN?E(f.en):FN(f.th)}</a></li>`).join('')}</ul></li>`).join('')}</ul></div>
  </div></div></section>
  ${xHTML()}</div>`);usInit()};
 
