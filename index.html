@@ -615,9 +615,15 @@ footer.cf{padding-bottom:calc(env(safe-area-inset-bottom) + 32px)}
 .crl>li.nt{display:block;margin:16px 0;padding:4px 0 4px 18px;border:0;border-left:2px solid var(--rose)}
 .crl>li.nt p{font-weight:500;color:var(--rose2)}
 @media(max-width:640px){.crl>li{grid-template-columns:2.6rem minmax(0,1fr);gap:0 10px;padding:18px 0}.crl .no{font-size:1.3rem}}
-/* ---------- สีประจำคณะ (ตัวแปร --fc ถูกกำหนดจาก FC) ---------- */
-.fk .t b::before,.fdot::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--fc);vertical-align:.06em}
-.pg.fk>h2::before{content:"";display:block;width:44px;height:6px;margin-bottom:12px;border-radius:3px;background:var(--fc)}
+/* ---------- สีประจำคณะ (--fc = สีคณะ จาก FC · --fo = สีตัวอักษรบนสีคณะ คำนวณอัตโนมัติ) ---------- */
+.card.fk{background:color-mix(in srgb,var(--fc) 11%,rgba(255,255,255,.55));box-shadow:inset 8px 0 0 var(--fc),0 10px 36px -14px rgba(101,99,110,.35)}
+a.fdot{display:inline-block;padding:2px 12px;border-radius:14px;background:var(--fc);color:var(--fo);line-height:1.5}
+.ou a.fdot:hover,.exl a.fdot:hover{color:var(--fo);filter:brightness(.92)}
+.fhd{margin:0 0 4px;padding:26px 24px;border-radius:24px;background:var(--fc);color:var(--fo)}
+.fhd h2{margin:0}.fhd small,.fhd p{color:inherit}
+.pg.fk .kv div{box-shadow:inset 0 5px 0 var(--fc),0 10px 36px -14px rgba(101,99,110,.35)}
+.pg.fk>a.btn{background:var(--fc);color:var(--fo)}.pg.fk>a.btn:hover{background:var(--fc);filter:brightness(.92)}
+.pg.fk h3{padding-left:12px;border-left:5px solid var(--fc)}
 .pg.fk ul.q li::before{background:var(--fc)}
 </style>
 </head>
@@ -675,7 +681,8 @@ const D=JSON.parse(document.getElementById('d').textContent),F=D.faculties;
 const G={social:'สังคมศาสตร์และธุรกิจ',scitech:'วิทยาศาสตร์และเทคโนโลยี',arts:'ศิลปะและการออกแบบ',health:'วิทยาศาสตร์สุขภาพ'};
 /* สีประจำคณะ — คีย์ = รหัสคณะ แก้สีได้ที่นี่ที่เดียว */
 const FC={comm:'#EC7A2F',bus:'#243E8F',law:'#7B1E3A',psy:'#A596E0',hum:'#B8793A',eng:'#C23B32',sci:'#F0B90B',forest:'#6C9A2F',dt:'#5046D6',avi:'#8A94A6',arch:'#3A3A44',fa:'#C2358A',med:'#1E7B4E',dent:'#7E4BB8',vet:'#3F8FE0',nurse:'#E58BAE',pharm:'#14A38B',ahs:'#1FA9C9'};
-const fcs=id=>FC[id]?` style="--fc:${FC[id]}"`:'';
+const fo=h=>{const c=[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}),L=.2126*c[0]+.7152*c[1]+.0722*c[2];return 1.05/(L+.05)>=(L+.05)/.0603?'#fff':'#1a1a1a'};
+const fcs=id=>FC[id]?` style="--fc:${FC[id]};--fo:${fo(FC[id])}"`:'';
 const BR=['ค่าเล่าเรียน','ค่าบำรุงการศึกษา','ค่าห้องปฏิบัติการ สตูดิโอ และภาคสนาม','ค่าบริการห้องสมุดและระบบออนไลน์','ค่ากิจกรรมนักศึกษา','ค่าประกันอุบัติเหตุและสุขภาพ'],BC=['#b8446d','#65636e','#e48fb0','#a5a2ad','#f3cad9','#d3d1d8'];
 const SC=[['ข้อมูลส่วนตัว',[['prefix','คำนำหน้า','s',['นาย','นาง','นางสาว']],['firstTh','ชื่อ (ไทย)'],['lastTh','นามสกุล (ไทย)'],['firstEn','First name'],['lastEn','Last name'],['gender','เพศ','s',['ชาย','หญิง','อื่น ๆ']],['dob','วันเกิด','d'],['age','อายุ (คำนวณจากวันเกิด)','a'],['height','ส่วนสูง (ซม.)','n'],['weight','น้ำหนัก (กก.)','n'],['marital','สถานภาพ','s',['โสด','สมรส','หย่าร้าง','หม้าย','อื่น ๆ']],['nation','สัญชาติ'],['religion','ศาสนา'],['blood','หมู่เลือด','s',['A','B','AB','O']]]],
 ['ประวัติการศึกษา',[['school','สถานศึกษาเดิม'],['schoolProv','จังหวัดของสถานศึกษา'],['track','ประเภทหลักสูตร','s',['ม.6 สายสามัญ','ปวช.','กศน.','GED','โรงเรียนต่างประเทศ']],['gpax','เกรดเฉลี่ยสะสม (GPAX)','n']]],
@@ -806,7 +813,7 @@ function fill(){const q=S.q.toLowerCase();document.querySelectorAll('.chip[data-
  $('#lst').innerHTML=fs.map(f=>`<a class="card glass fk"${fcs(f.id)} href="#/f/${f.id}"><div class="t"><b>${E(f.th)}</b>${ic('arrow')}</div><div class="m"><span>${f.programs.length} สาขา</span><span>${fr(f)}</span><span>${Math.max(...f.programs.map(p=>p.years))} ปี</span></div>
  ${q?`<div class="m">${f.programs.filter(p=>(p.name+' '+(EN[p.name]||'')).toLowerCase().includes(q)).slice(0,2).map(p=>E(p.name)).join(' · ')}</div>`:''}</a>`).join('')||'<p class="mut">ไม่พบรายการที่ตรงกับคำค้น</p>'}
 V.f=id=>{const f=F.find(x=>x.id==id);if(!f)return location.hash='#/faculties';
- mount(`<section class="wrap pg fk"${fcs(f.id)}><a class="back" href="#/faculties">${ic('back')}คณะทั้งหมด</a><h2>${E(f.th)}</h2><small>${E(f.en)}</small><p style="margin-top:12px">${E(f.desc)}</p>
+ mount(`<section class="wrap pg fk"${fcs(f.id)}><a class="back" href="#/faculties">${ic('back')}คณะทั้งหมด</a><div class="fhd"><h2>${E(f.th)}</h2><small>${E(f.en)}</small><p style="margin-top:12px">${E(f.desc)}</p></div>
  <dl class="kv"><div class="glass"><dt>จำนวนสาขา</dt><dd>${f.programs.length}</dd></div><div class="glass"><dt>ค่าเทอม</dt><dd>${fr(f)}</dd></div><div class="glass"><dt>หน่วยกิตตลอดหลักสูตร</dt><dd>${E(f.credits)}</dd></div></dl>
  <a class="btn" href="#/me/apply" data-pre="${F.indexOf(f)}">สมัครคณะนี้${ic('arrow')}</a>
  <h3>คุณสมบัติผู้เข้าศึกษา</h3><ul class="q">${f.quals.map(x=>`<li>${E(x)}</li>`).join('')}</ul>
