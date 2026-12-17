@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f5f7">
-<title>มหาวิทยาลัยสี่ทิศบูรพา | รับสมัครนักศึกษาใหม่</title>
+<title>มหาวิทยาลัยสี่ทิศบูรพา | ระบบนักศึกษา</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&family=Noto+Sans+Thai:wdth,wght@75..100,300..800&display=swap" rel="stylesheet">
@@ -706,6 +706,16 @@ a.fdot{display:inline-block;padding:2px 12px;border-radius:14px;background:var(-
 #dmroom,#dmreg{scroll-margin-top:84px}
 @media(max-width:760px){.dmf{grid-template-columns:repeat(2,minmax(0,1fr))}.dmr{grid-template-columns:1fr}.dmr:nth-child(even) figure{order:0}.dmr figure{aspect-ratio:4/3;max-width:none}}
 
+.av.sq{border-radius:14px;width:84px;height:84px}.av.sq.lg{width:112px;height:112px}
+.idc{display:flex;gap:16px;align-items:center;margin-bottom:14px}.idc>div:last-child{flex:1;min-width:0}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);font-size:.95rem;border-bottom:1px solid rgba(101,99,110,.12)}.ck input{width:auto;margin:4px 0 0;flex:none}
+.nb{max-width:560px;margin:14px auto 0;padding:16px 20px 14px 52px;border-radius:6px 18px 18px 6px;background:#fffdf8;border:1px solid #e9e2d3;box-shadow:0 18px 34px -18px rgba(60,40,20,.45),inset 12px 0 0 -8px #ecc3d2;position:relative;transform-origin:left center;animation:pgf .4s ease both}
+.nb::before{content:"";position:absolute;left:36px;top:0;bottom:0;border-left:2px solid #f3b9c9}
+@keyframes pgf{from{opacity:0;transform:perspective(900px) rotateY(-16deg)}}
+.nbh{display:flex;justify-content:space-between;align-items:center;gap:10px;height:32px}.nbh input{width:auto;margin:0;padding:4px 8px;background:none;font-size:.9rem}
+.nb textarea{display:block;width:100%;min-height:416px;margin:0;padding:0 2px;border:0;background:repeating-linear-gradient(#fffdf8 0 31px,#cfe0ec 31px 32px);font:inherit;line-height:32px;resize:none;outline:0;color:var(--ink)}
+.nbf{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:6px}.nbf .btn[disabled]{opacity:.4}
+@media(prefers-reduced-motion:reduce){.nb{animation:none}}
 </style>
 </head>
 <body>
@@ -755,7 +765,7 @@ new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(walk))).observe(docume
 })();
 </script>
 <script>
-const API_URL='https://script.google.com/macros/s/AKfycbxU19VZivFPOLyJXSJtDgznzrHLKjePga5QP_6mReucPzhWQZr6WMpwhcb0CFqk-IoZeA/exec';/* วาง Web App URL ของ Apps Script ที่นี่ */
+const API_URL='https://script.google.com/macros/s/AKfycbz1VQ1WRLvvcR6cVb7KCI3-SVIPMjzQGEX0suyAEzKQKwcbwfLK3R_mo15PmaLfZI96-A/exec';/* วาง Web App URL ของ Apps Script ที่นี่ */
 /* สวิตช์ระบบสมัครบัญชี/เข้าสู่ระบบ: false = ปิดปรับปรุง (แสดงหน้าแจ้งปิดปรับปรุง) ตั้งเป็น true เมื่อพร้อมเปิดใช้งาน */
 const AUTH_OPEN=false;
 const D=JSON.parse(document.getElementById('d').textContent),F=D.faculties;
@@ -765,14 +775,14 @@ const FC={comm:'#EC7A2F',bus:'#243E8F',law:'#7B1E3A',psy:'#A596E0',hum:'#B8793A'
 const fo=h=>{const c=[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}),L=.2126*c[0]+.7152*c[1]+.0722*c[2];return 1.05/(L+.05)>=(L+.05)/.0603?'#fff':'#1a1a1a'};
 const fcs=id=>FC[id]?` style="--fc:${FC[id]};--fo:${fo(FC[id])}"`:'';
 const BR=['ค่าเล่าเรียน','ค่าบำรุงการศึกษา','ค่าห้องปฏิบัติการ สตูดิโอ และภาคสนาม','ค่าบริการห้องสมุดและระบบออนไลน์','ค่ากิจกรรมนักศึกษา','ค่าประกันอุบัติเหตุและสุขภาพ'],BC=['#b8446d','#65636e','#e48fb0','#a5a2ad','#f3cad9','#d3d1d8'];
-const SC=[['ข้อมูลส่วนตัว',[['prefix','คำนำหน้า','s',['นาย','นาง','นางสาว']],['firstTh','ชื่อ (ไทย)'],['lastTh','นามสกุล (ไทย)'],['firstEn','First name'],['lastEn','Last name'],['gender','เพศ','s',['ชาย','หญิง','อื่น ๆ']],['dob','วันเกิด','d'],['age','อายุ (คำนวณจากวันเกิด)','a'],['height','ส่วนสูง (ซม.)','n'],['weight','น้ำหนัก (กก.)','n'],['marital','สถานภาพ','s',['โสด','สมรส','หย่าร้าง','หม้าย','อื่น ๆ']],['nation','สัญชาติ'],['religion','ศาสนา'],['blood','หมู่เลือด','s',['A','B','AB','O']]]],
+const SC=[['การศึกษาในมหาวิทยาลัย',[['fac','คณะ','s',()=>F.map(f=>f.th)],['prog','สาขาวิชา','s',()=>(F.find(f=>f.th==S.me.profile.fac)?.programs||[]).map(p=>p.name)],['year','ชั้นปี','s',['1','2','3','4','5','6']]]],['ข้อมูลส่วนตัว',[['prefix','คำนำหน้า','s',['นาย','นาง','นางสาว']],['firstTh','ชื่อ (ไทย)'],['lastTh','นามสกุล (ไทย)'],['firstEn','First name'],['lastEn','Last name'],['gender','เพศ','s',['ชาย','หญิง','อื่น ๆ']],['dob','วันเกิด','d'],['age','อายุ (คำนวณจากวันเกิด)','a'],['height','ส่วนสูง (ซม.)','n'],['weight','น้ำหนัก (กก.)','n'],['marital','สถานภาพ','s',['โสด','สมรส','หย่าร้าง','หม้าย','อื่น ๆ']],['nation','สัญชาติ'],['religion','ศาสนา'],['blood','หมู่เลือด','s',['A','B','AB','O']]]],
 ['ประวัติการศึกษา',[['school','สถานศึกษาเดิม'],['schoolProv','จังหวัดของสถานศึกษา'],['track','ประเภทหลักสูตร','s',['ม.6 สายสามัญ','ปวช.','กศน.','GED','โรงเรียนต่างประเทศ']],['gpax','เกรดเฉลี่ยสะสม (GPAX)','n']]],
 ['ที่อยู่ตามทะเบียนบ้าน',[['addr','บ้านเลขที่ หมู่ ถนน'],['sub','ตำบล/แขวง'],['dist','อำเภอ/เขต'],['prov','จังหวัด'],['zip','รหัสไปรษณีย์']]],
 ['ผู้ปกครอง',[['gName','ชื่อ-นามสกุลผู้ปกครอง'],['gRel','ความสัมพันธ์']]],
 ['ชมรม',[['club','ชมรมที่สนใจ (ไม่บังคับ)','s',()=>CB_L.map(x=>P(x[0]))],['wealth','มูลค่าทรัพย์สินของครอบครัว (บาท) กรอกเมื่อเลือกชมรมอีลิทบูรพา','n']]]];
 const KEYS=SC.flatMap(g=>g[1].map(f=>f[0])).filter(k=>k!='club'&&k!='wealth');
 const ROUNDS=['รอบที่ 1 Portfolio','รอบที่ 2 โควตา','รอบที่ 3 Admission','รอบที่ 4 รับตรงอิสระ'];
-const TABS=[['profile','ประวัติ','id'],['gallery','แกลเลอรี','img'],['apply','สมัครเรียน','book'],['status','รายการสมัคร','list']];
+const TABS=[['profile','ประวัติ'],['courses','รายวิชา'],['reg','ลงทะเบียน'],['cal','ปฏิทิน'],['grade','เกรด'],['gallery','แกลเลอรี'],['diary','ไดอารี่']];
 const ls={get:k=>{try{return localStorage.getItem(k)||''}catch{return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
 const S={q:'',grp:'',pre:-1,me:null,token:ls.get('stu_t')};
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -813,7 +823,7 @@ const MN=[['รู้จักสี่ทิศบูรพา',['เกี่�
 ['ข่าวและบทความ',['ข่าวสี่ทิศบูรพา','ปฏิทินกิจกรรม','STU COMMU']]];
 const MNE={'วิทยาลัย':'Colleges'};
 const lk=x=>{const[t0,h]=x.split('|'),t=(LANG=='en'&&MNE[t0])||t0;return h?`<a href="${h}">${t}</a>`:`<a href="#" data-soon>${t}</a>`};
-const RG=()=>S.token?'#/me/apply':'#/register';
+const RG=()=>S.token?'#/me/profile':'#/register';
 const ln=(h,x='')=>(h=='R'?`href="${RG()}"`:h=='#'?'href="#" data-soon':`href="${h}"`)+x;
 const sb=()=>{let q='';for(let i=0;i<64;i++){const a=i*Math.PI/32,r=70+(i*37%40)*3,x=Math.cos(a)*r,y=Math.sin(a)*r;q+=`<path d="M0 0L${x} ${y}"/><circle cx="${x}" cy="${y}" r="${3+i%4*2}"/>`}return`<svg class="sb" viewBox="-200 -200 400 400" aria-hidden="true">${q}<circle r="14"/></svg>`};
 const LG='<svg class="mk" viewBox="0 0 946 1100"><use href="#logo"/></svg>';
@@ -873,7 +883,7 @@ const ftSync=()=>document.querySelectorAll('#ft details').forEach(d=>d.open=!ftM
 ftMQ.addEventListener?ftMQ.addEventListener('change',ftSync):ftMQ.addListener(ftSync);
 const V={};
 V.home=()=>{
- const TL=[['สมัครเรียน<br>ปี 2570','ap','R'],['สาขา<br>ที่เปิดสอน','bk','#/faculties'],['โปรแกรม<br>นานาชาติ','gl','#/intl'],['วิทยาลัย<br>การบิน','av','#/f/avi'],['ทุนสนับสนุน','bn','#/scholarships'],['บริการ<br>นักศึกษา','lf','#']],
+ const TL=[['บัญชีนักศึกษา<br>เข้าสู่ระบบ','ap','R'],['สาขา<br>ที่เปิดสอน','bk','#/faculties'],['โปรแกรม<br>นานาชาติ','gl','#/intl'],['วิทยาลัย<br>การบิน','av','#/f/avi'],['ทุนสนับสนุน','bn','#/scholarships'],['บริการ<br>นักศึกษา','lf','#']],
  GR=[['เรียนรู้ให้ลึก','เรียนจากอาจารย์และผู้เชี่ยวชาญตัวจริง ฝึกคิดวิเคราะห์และสร้างสรรค์อย่างเป็นระบบ'],['ลงมือทำจริง','โปรเจกต์ สตูดิโอ และการฝึกงานตั้งแต่ปีแรก ให้ผลงานของคุณพร้อมใช้ในโลกการทำงาน'],['เชื่อมโลกกว้าง','โครงการแลกเปลี่ยนและความร่วมมือกับสถาบันและองค์กรทั้งในและต่างประเทศ'],['สร้างผลต่อสังคม','ผลักดันงานวิจัยและความรู้ไปสู่การแก้ปัญหาจริงเพื่อชุมชนและประเทศ']],
  NW=[['สี่ทิศบูรพาร่วมจัดงานรับน้องใหม่ ประจำปีการศึกษา 2570','ข่าวสี่ทิศบูรพา'],['คณะนิเทศศาสตร์เปิดรับสมัครเวิร์กช็อปสื่อสร้างสรรค์ สำหรับนักเรียนมัธยมปลาย','ข่าวคณะ'],['STU COMMU ชวนชาวสี่ทิศบูรพาร่วมสร้างชุมชนออนไลน์ของตัวเอง','ข่าวสี่ทิศบูรพา'],['พิธีซ้อมรับปริญญา ประจำปีการศึกษา 2569 ศิษย์เก่าและนักศึกษาร่วมงานอย่างอบอุ่น','ข่าวสี่ทิศบูรพา']],
  pl='<button class="pl" data-x aria-label="ดูเพิ่มเติม">+</button>',
@@ -898,7 +908,7 @@ V.home=()=>{
  ${GR.map(([t,d])=>`<details><summary>${t}</summary><p>${d}</p></details>`).join('')}<a class="ob" href="#/about">รู้จักเราเพิ่มเติม${ic('arrow')}</a></div></div></div></section>
  <section class="cu"><div class="cw hd"><h2>ข่าวล่าสุด</h2><a class="ob" href="#" data-soon>ข่าวทั้งหมด${ic('arrow')}</a></div>
  <div class="trk" id="nw">${NW.map(([t,g],k)=>`<a class="nw" href="#" data-soon><div class="im" style="background:url(${PH[[0,3,2,1][k]]}) center/cover"></div><div class="bd"><span>${t}</span><small>${g}</small></div></a>`).join('')}</div><div class="cw ctl">${AR('nw')}</div></section>
- <section class="dc"><div class="cw"><h2>เรียนรู้ ลองทำ และเติบโตไปด้วยกันที่<span class="nb">สี่ทิศบูรพา</span></h2><div class="bb"><a class="ob" href="#/faculties">ดูสาขาที่เปิดสอน${ic('arrow')}</a><a class="ob" ${ln('R')}>สมัครเรียนเลย${ic('arrow')}</a></div></div></section>`);cuInit();stInit();arFit()};
+ <section class="dc"><div class="cw"><h2>เรียนรู้ ลองทำ และเติบโตไปด้วยกันที่<span class="nb">สี่ทิศบูรพา</span></h2><div class="bb"><a class="ob" href="#/faculties">ดูสาขาที่เปิดสอน${ic('arrow')}</a><a class="ob" ${ln('R')}>เข้าสู่ระบบนักศึกษา${ic('arrow')}</a></div></div></section>`);cuInit();stInit();arFit()};
 V.faculties=()=>{mount(`<section class="wrap pg"><h2>คณะและหลักสูตร</h2><form class="glass search" data-f="hs" style="margin:14px 0">${ic('search')}<input id="q" value="${E(S.q)}" placeholder="ค้นหาคณะหรือสาขาวิชา" aria-label="ค้นหา"></form>
  <div class="chips"><span class="chip" data-grp="">ทั้งหมด</span>${Object.entries(G).map(([k,v])=>`<span class="chip" data-grp="${k}">${v}</span>`).join('')}</div><div id="lst" class="list g2"></div></section>`);fill()};
 function fill(){const q=S.q.toLowerCase();document.querySelectorAll('.chip[data-grp]').forEach(c=>c.classList.toggle('on',c.dataset.grp===S.grp&&c.tagName=='SPAN'));
@@ -908,7 +918,7 @@ function fill(){const q=S.q.toLowerCase();document.querySelectorAll('.chip[data-
 V.f=id=>{const f=F.find(x=>x.id==id);if(!f)return location.hash='#/faculties';
  mount(`<section class="wrap pg fk"${fcs(f.id)}><a class="back" href="#/faculties">${ic('back')}คณะทั้งหมด</a><div class="fhd"><h2>${E(f.th)}</h2><small>${E(f.en)}</small><p style="margin-top:12px">${E(f.desc)}</p></div>
  <dl class="kv"><div class="glass"><dt>จำนวนสาขา</dt><dd>${f.programs.length}</dd></div><div class="glass"><dt>ค่าเทอม</dt><dd>${fr(f)}</dd></div><div class="glass"><dt>หน่วยกิตตลอดหลักสูตร</dt><dd>${E(f.credits)}</dd></div></dl>
- <a class="btn" href="#/me/apply" data-pre="${F.indexOf(f)}">สมัครคณะนี้${ic('arrow')}</a>
+ 
  <h3>คุณสมบัติผู้เข้าศึกษา</h3><ul class="q">${f.quals.map(x=>`<li>${E(x)}</li>`).join('')}</ul>
  <h3>สาขาวิชา</h3><div class="list">${f.programs.map((p,i)=>PR(f,p)).join('')}</div></section>`)};
 function PR(f,p){const Y=yrs(f,p),cr=c=>D.cr[c]||'';
@@ -921,38 +931,45 @@ V.intl=()=>{const L=F.flatMap(f=>f.programs.filter(p=>p.intl).map(p=>[f,p])),P=L
  mount(`<section class="wrap pg"><a class="back" href="#/">${ic('back')}หน้าแรก</a><h2>โปรแกรมนานาชาติ</h2><small>International Programs</small>
  ${L.length?`<p style="margin-top:12px">รวมหลักสูตรนานาชาติทั้งหมดของมหาวิทยาลัย แยกตามคณะ กดที่หลักสูตรเพื่อดูค่าใช้จ่ายและรายวิชา</p>
  <dl class="kv"><div class="glass"><dt>จำนวนหลักสูตร</dt><dd>${L.length}</dd></div><div class="glass"><dt>ค่าเทอม</dt><dd>${fr({programs:P})}</dd></div><div class="glass"><dt>ระยะเวลาเรียน</dt><dd>${Math.max(...P.map(p=>p.years))} ปี</dd></div></dl>
- <div class="list">${L.map(([f,p])=>`<div><small style="display:block;margin:0 0 6px 4px"><a class="fdot"${fcs(f.id)} href="#/f/${f.id}">${E(f.th)}</a></small>${PR(f,p)}<div style="margin-top:10px"><a class="btn s" href="#/me/apply" data-pre="${F.indexOf(f)}">สมัครคณะนี้${ic('arrow')}</a></div></div>`).join('')}</div>`:'<p class="mut" style="margin-top:12px">ยังไม่มีหลักสูตรนานาชาติ</p>'}</section>`)};
-const auth=r=>{mount(`<section class="wrap pg"><form class="auth glass" data-f="auth" data-m="${r?'r':'l'}"><h2>${r?'สร้างบัญชีผู้สมัคร':'เข้าสู่ระบบ'}</h2><div class="fg">
+ <div class="list">${L.map(([f,p])=>`<div><small style="display:block;margin:0 0 6px 4px"><a class="fdot"${fcs(f.id)} href="#/f/${f.id}">${E(f.th)}</a></small>${PR(f,p)}<div style="margin-top:10px"></div></div>`).join('')}</div>`:'<p class="mut" style="margin-top:12px">ยังไม่มีหลักสูตรนานาชาติ</p>'}</section>`)};
+const auth=r=>{mount(`<section class="wrap pg"><form class="auth glass" data-f="auth" data-m="${r?'r':'l'}"><h2>${r?'สร้างบัญชีนักศึกษา':'เข้าสู่ระบบ'}</h2><div class="fg">
  ${r?`<label>คำนำหน้า<select name="prefix" required><option value="">เลือก</option><option>นาย</option><option>นาง</option><option>นางสาว</option></select></label><label>ชื่อ<input name="firstTh" required></label><label>นามสกุล<input name="lastTh" required></label>`:''}
  <label>อีเมล<input name="email" type="email" autocomplete="email" required></label>
  <label>รหัสผ่าน${r?' (อย่างน้อย 8 ตัวอักษร)':''}<input name="pw" type="password" autocomplete="${r?'new':'current'}-password" minlength="${r?8:1}" required></label>
  ${r?'<label>ยืนยันรหัสผ่าน<input name="pw2" type="password" autocomplete="new-password" required></label>':''}</div>
  <p class="err" role="alert"></p><button class="btn">${r?'สร้างบัญชี':'เข้าสู่ระบบ'}</button>
- <p class="alt">${r?'มีบัญชีอยู่แล้ว? <a href="#/login">เข้าสู่ระบบ</a>':'ยังไม่มีบัญชี? <a href="#/register">สร้างบัญชีผู้สมัคร</a>'}</p></form></section>`)};
+ <p class="alt">${r?'มีบัญชีอยู่แล้ว? <a href="#/login">เข้าสู่ระบบ</a>':'ยังไม่มีบัญชี? <a href="#/register">สร้างบัญชีนักศึกษา</a>'}</p></form></section>`)};
 const maint=()=>mount(`<section class="wrap pg"><div class="auth glass" style="text-align:center"><span class="tag">ปิดปรับปรุง</span><h2 style="margin-top:14px;font-size:1.5rem;text-wrap:balance">ระบบสมัครบัญชีและเข้าสู่ระบบ</h2><p class="mut" style="margin-bottom:22px;text-wrap:balance">ขณะนี้ระบบปิดปรับปรุงชั่วคราว ขออภัยในความไม่สะดวก กรุณากลับมาใช้งานใหม่ภายหลัง</p><a class="btn" href="#/">กลับหน้าแรก</a></div></section>`);
 V.login=()=>AUTH_OPEN?auth(0):maint();V.register=()=>AUTH_OPEN?auth(1):maint();
 const fld=([k,l,t,o],v)=>`<label>${l}${t=='s'?`<select name="${k}"><option value="">เลือก</option>${(typeof o=='function'?o():o).map(x=>`<option${x==v?' selected':''}>${x}</option>`).join('')}</select>`:`<input name="${k}" type="${t=='d'?'date':t=='n'?'number':'text'}" value="${E(v)}"${t=='n'?' step="any" inputmode="decimal"':''}${t=='a'?' readonly':''}>`}</label>`;
 const age=d=>{if(!d)return'';const b=new Date(d),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a>=0&&a<120?a:''};
+const today=()=>new Date().toLocaleDateString('sv'),NOW=new Date(),REG_OPEN=NOW.getMonth()==3,REGT='1/'+(NOW.getFullYear()+543+(NOW.getMonth()>3?1:0));
+const tk=t=>t.split('/').reverse().join(''),byT=(a,b)=>tk(b).localeCompare(tk(a)),termsOf=a=>[...new Set(a.map(x=>x.term))].sort(byT);
+const myList=p=>{const f=F.find(x=>x.th==p.fac),pr=f&&f.programs.find(x=>x.name==p.prog);return pr&&+p.year?(yrs(f,pr)[p.year-1]||[]):[]};
+const GP={A:4,'B+':3.5,B:3,'C+':2.5,C:2,'D+':1.5,D:1,F:0},gpa=a=>{let c=0,s=0;a.forEach(g=>{if(g.grade in GP){c+=g.cr;s+=g.cr*GP[g.grade]}});return c?(s/c).toFixed(2):'–'};
+const PT=[[0,'สายโฮมบอดี้'],[1,'เพิ่งก้าวออกจากห้อง'],[4,'สายปาร์ตี้หน้าใหม่'],[8,'ขาประจำตี้'],[15,'ตัวตึงสายตี้'],[25,'ราชาปาร์ตี้']];
+const sq=(u,c='')=>`<div class="av sq ${c}">${u?`<img src="${E(u)}" alt="">`:ic('user')}</div>`,crT=(L,h)=>`<div class="glass" style="padding:6px 16px;border-radius:var(--r)"><table class="crs"><tbody>${L.map(r=>`<tr><td class="c">${E(r.code)}</td><td>${E(r.name)}</td><td class="r">${h(r)}</td></tr>`).join('')}</tbody></table></div>`;
 V.me=async t=>{
  if(!AUTH_OPEN)return maint();
  if(!S.token){location.hash='#/login';return}
  if(!S.me){mount('<p class="wrap pg mut">กำลังโหลดข้อมูล...</p>');const r=await api('me');if(!r.ok){if(r.auth)logout();else mount(`<p class="wrap pg err">${E(r.msg)}</p>`);return}S.me=r}
- t=TABS.some(x=>x[0]==t)?t:'profile';const p=S.me.profile,fl=S.me.files||{},gl=S.me.gallery||[],pc=Math.round(KEYS.filter(k=>p[k]).length/KEYS.length*100);let b='';
- if(t=='profile')b=`<div class="note" style="margin-bottom:14px;display:flex;gap:14px;align-items:center"><div class="av">${fl.photo?`<img src="${E(fl.photo)}" alt="">`:ic('user')}</div><div style="flex:1"><b>รูปถ่ายหน้าตรง</b><br><small>${fl.photo?'อัปโหลดแล้ว':'ยังไม่ได้อัปโหลด'} · ไฟล์ภาพไม่เกิน 8 MB</small></div><label class="btn g s" style="margin:0">${ic('up')}เลือกรูป<input type="file" hidden accept="image/*" data-up="photo"></label></div>
- <form data-f="prof">${SC.map(([g,fs],i)=>`<h3${i?'':' style="margin-top:0"'}>${g}</h3><div class="fg">${fs.map(f=>fld(f,f[0]=='age'?age(p.dob):p[f[0]]||'')).join('')}</div>`).join('')}<p class="err" role="alert"></p><button class="btn">บันทึกประวัติ</button></form>`;
- if(t=='gallery')b=`<p class="mut">เก็บผลงานและภาพกิจกรรมของคุณไว้ในแกลเลอรีส่วนตัว เห็นได้เฉพาะคุณและทีมรับสมัคร</p><form data-f="gal" class="glass" style="padding:16px;border-radius:var(--r);margin-top:12px;display:grid;gap:12px"><label>ชื่อผลงาน<input name="title" maxlength="80" placeholder="เช่น โปสเตอร์ประกวดออกแบบ" required></label><label>เลือกรูปผลงาน<input name="file" type="file" accept="image/*" required></label><p class="err" role="alert" style="margin:0"></p><button class="btn">${ic('up')}เพิ่มผลงาน</button></form>
- <div class="gal">${gl.map(g=>`<figure><img src="${E(g.url)}" alt="${E(g.title)}" loading="lazy"><figcaption>${E(g.title)}</figcaption><button data-gd="${E(g.id)}" aria-label="ลบผลงาน">${ic('x')}</button></figure>`).join('')}</div>${gl.length?'':'<p class="mut" style="margin-top:14px">ยังไม่มีผลงาน เพิ่มชิ้นแรกได้เลย</p>'}`;
- if(t=='apply'){const miss=['firstTh','lastTh','dob','school','gpax'].some(k=>!p[k])||!fl.photo;
-  b=miss?`<div class="note">กรอกประวัติ (ชื่อ วันเกิด สถานศึกษา GPAX) และอัปโหลดรูปถ่ายให้ครบก่อนยื่นใบสมัคร <a href="#/me/profile">ไปที่หน้าประวัติ</a></div>`:
-  `<form data-f="apply"><label>รอบการรับสมัคร<select name="round">${ROUNDS.map(r=>`<option>${r}</option>`).join('')}</select></label><h3>เลือกคณะและสาขา (สูงสุด 3 อันดับ)</h3>
-  ${[0,1,2].map(n=>`<div class="fg" style="margin-bottom:12px"><label>อันดับ ${n+1} คณะ<select name="f${n}" data-fc="${n}"><option value="">เลือกคณะ</option>${F.map((f,i)=>`<option value="${i}"${n==0&&S.pre==i?' selected':''}>${E(f.th)}</option>`).join('')}</select></label><label>สาขาวิชา<select name="p${n}" id="p${n}"><option value="">เลือกคณะก่อน</option></select></label></div>`).join('')}
-  <p class="err" role="alert"></p><button class="btn">ยื่นใบสมัคร</button></form>`}
- if(t=='status')b=S.me.apps.length?`<div class="list">${S.me.apps.map(a=>`<div class="card glass"><div class="t"><b>${E(a.no)}</b><span class="tag">${E(a.status)}</span></div><div class="m"><span>${E(a.round)}</span></div><div class="m" style="white-space:pre-line">${E(a.choices)}</div></div>`).join('')}</div>`:`<p class="mut">ยังไม่มีใบสมัคร <a href="#/me/apply" style="color:var(--rose)">เริ่มสมัครเรียน</a></p>`;
- const st=S.me.status||'รอตรวจสอบ';
- mount(`<section class="wrap pg"><div class="me glass"><div class="av">${fl.photo?`<img src="${E(fl.photo)}" alt="">`:ic('user')}</div><div style="flex:1;min-width:0"><b>${E(((p.firstTh||'')+' '+(p.lastTh||'')).trim())||'ผู้สมัคร'}</b><br><small style="overflow-wrap:anywhere">${E(S.me.email)}</small><div class="prog"><i style="width:${pc}%"></i></div><small>กรอกประวัติแล้ว ${pc}%</small></div><span class="tag${st=='ยืนยันสถานะนักศึกษา'?' ok':''}">${E(st)}</span></div>
- <div class="chips" style="margin-bottom:16px">${TABS.map(([k,l])=>`<a class="chip${k==t?' on':''}" href="#/me/${k}">${l}</a>`).join('')}<a class="chip" href="#/" data-out>ออกจากระบบ</a></div>${b}</section>`);
- document.querySelectorAll('[data-fc]').forEach(dl)};
-function dl(t){const f=F[t.value],e=$('#p'+t.dataset.fc);if(e)e.innerHTML=f?'<option value="">เลือกสาขา</option>'+f.programs.map(p=>`<option>${E(p.name)}</option>`).join(''):'<option value="">เลือกคณะก่อน</option>'}
+ t=TABS.some(x=>x[0]==t)?t:'profile';const m=S.me,p=m.profile,fl=m.files||{},pc=Math.round(KEYS.filter(k=>p[k]).length/KEYS.length*100);let b='';
+ if(t=='profile')b=`<div class="note idc">${sq(fl.photo,'lg')}<div><b>รูปนักศึกษา</b><br><small>${fl.photo?'อัปโหลดแล้ว':'ยังไม่ได้อัปโหลด'} · ภาพไม่เกิน 8 MB</small><br><label class="btn g s" style="margin:8px 0 0">${ic('up')}เลือกรูป<input type="file" hidden accept="image/*" data-up="photo"></label></div></div>
+ <form data-f="prof">${SC.map(([g,fs])=>`<div class="glass" style="padding:16px 18px;border-radius:var(--r);margin-bottom:14px"><h3 style="margin-top:0">${g}</h3><div class="fg">${fs.map(f=>fld(f,f[0]=='age'?age(p.dob):p[f[0]]||'')).join('')}</div></div>`).join('')}<p class="err" role="alert"></p><button class="btn">บันทึกประวัติ</button></form>`;
+ if(t=='courses'){const ts=termsOf(m.regs);b=ts.length?ts.map((x,i)=>{const L=m.regs.filter(r=>r.term==x);return`<h3${i?'':' style="margin-top:0"'}>เทอม ${x}${i?'':' <span class="tag ok">ล่าสุด</span>'}</h3>${crT(L,r=>r.cr+' นก.')}<small>รวม ${L.reduce((s,r)=>s+r.cr,0)} หน่วยกิต</small>`}).join(''):`<p class="mut">ยังไม่มีรายวิชา ${REG_OPEN?'<a href="#/me/reg" style="color:var(--rose)">ลงทะเบียนเลย</a>':'(ระบบลงทะเบียนเปิดเดือนเมษายน)'}</p>`}
+ if(t=='reg'){const L=myList(p),have=new Set(m.regs.filter(r=>r.term==REGT).map(r=>r.code));
+  b=!L.length?'<div class="note">เลือกคณะ สาขา และชั้นปีในหน้าประวัติก่อน <a href="#/me/profile">ไปหน้าประวัติ</a></div>':`<p class="mut">ลงทะเบียนเรียนเทอม ${REGT} · ${REG_OPEN?'เปิดให้ลงทะเบียนแล้ว':'ระบบเปิดให้บริการเดือนเมษายน'}</p><form data-f="reg" class="glass" style="padding:8px 16px 16px;border-radius:var(--r);margin-top:10px"><fieldset${REG_OPEN?'':' disabled'} style="border:0;padding:0;margin:0">${L.map((c,i)=>`<label class="ck"><input type="checkbox" name="c" value="${i}"${have.has(c[0])?' checked':''}><span><b>${E(c[0])}</b> ${E(c[1])}</span></label>`).join('')}</fieldset><p class="err" role="alert"></p>${REG_OPEN?'<button class="btn">ยืนยันการลงทะเบียน</button>':''}</form>`}
+ if(t=='cal'){const c=[...m.cal].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),n=c.filter(x=>x.party&&x.done).length,li=PT.reduce((a,x,i)=>n>=x[0]?i:a,0),e=c.find(x=>x.id==S.ce)||{};
+  b=`<div class="note" style="margin-bottom:14px"><b>ตี้เลเวล ${1+Math.floor(n/3)} · ${PT[li][1]}</b><div class="prog"><i style="width:${n%3*33.3}%"></i></div><small>ไปตี้แล้ว ${n} ครั้ง · อีก ${3-n%3} ตี้ขึ้นเลเวลถัดไป</small></div>
+  <form data-f="cal" class="glass" style="padding:16px;border-radius:var(--r);display:grid;gap:12px"><input type="hidden" name="id" value="${E(e.id||'')}"><div class="fg"><label>วันที่<input type="date" name="date" value="${E(e.date||today())}" required></label><label>เวลา<input type="time" name="time" value="${E(e.time||'')}"></label></div><label>กิจกรรม<input name="title" maxlength="100" value="${E(e.title||'')}" required></label><label class="ck" style="border:0;padding:0"><input type="checkbox" name="party"${e.party?' checked':''}><span>เป็นนัดปาร์ตี้/ตี้ (ไปแล้วค่อยติ๊กเก็บเลเวล)</span></label><p class="err" role="alert" style="margin:0"></p><div style="display:flex;gap:8px"><button class="btn">${e.id?'บันทึกการแก้ไข':'เพิ่มในปฏิทิน'}</button>${e.id?'<button type="button" class="btn g" data-cx>ยกเลิก</button>':''}</div></form>
+  ${[...new Set(c.map(x=>x.date))].map(d=>`<div class="yr">${new Date(d+'T00:00').toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${d==today()?' · วันนี้':''}</div><div class="list" style="margin-top:6px">${c.filter(x=>x.date==d).map(x=>`<div class="card glass"><div class="t"><b>${x.time?E(x.time)+' · ':''}${E(x.title)}</b><span style="display:flex;gap:6px;flex-wrap:wrap">${x.party?`<button class="chip${x.done?' on':''}" data-cp="${E(x.id)}">${x.done?'ไปตี้แล้ว ✓':'ไปตี้แล้ว?'}</button>`:''}<button class="chip" data-ce="${E(x.id)}">แก้ไข</button><button class="chip" data-cd="${E(x.id)}">ลบ</button></span></div></div>`).join('')}</div>`).join('')||'<p class="mut" style="margin-top:14px">ยังไม่มีกิจกรรม เพิ่มรายการแรกได้เลย</p>'}`}
+ if(t=='grade'){const g=m.grades;b=g.length?`<div class="kv"><div class="glass"><dt>เกรดเฉลี่ยสะสม (GPAX)</dt><dd>${gpa(g)}</dd></div><div class="glass"><dt>หน่วยกิตสะสม</dt><dd>${g.filter(x=>x.grade in GP).reduce((s,x)=>s+x.cr,0)}</dd></div></div>`+termsOf(g).map(x=>{const L=g.filter(r=>r.term==x);return`<h3>เทอม ${x} · GPA ${gpa(L)}</h3>${crT(L,r=>'<b>'+E(r.grade)+'</b>')}`}).join(''):'<p class="mut">ยังไม่มีผลการเรียน เกรดจะแสดงเมื่อมหาวิทยาลัยประกาศผล</p>'}
+ if(t=='gallery')b=`<form data-f="gal" class="glass" style="padding:16px;border-radius:var(--r);display:grid;gap:12px"><label>เลือกรูปที่จะอัปโหลด<input name="file" type="file" accept="image/*" required></label><p class="err" role="alert" style="margin:0"></p><button class="btn">${ic('up')}อัปโหลดรูป</button></form><div class="gal">${m.gallery.map(g=>`<figure><img src="${E(g.url)}" alt="" loading="lazy"><button data-gd="${E(g.id)}" aria-label="ลบรูป">${ic('x')}</button></figure>`).join('')}</div>${m.gallery.length?'':'<p class="mut" style="margin-top:14px">ยังไม่มีรูป</p>'}`;
+ if(t=='diary'){const d=m.diary,i=Math.min(S.dp??d.length,d.length),g=d[i]||{};
+  b=`<form data-f="dy" class="nb"><input type="hidden" name="id" value="${E(g.id||'')}"><div class="nbh"><input type="date" name="date" value="${E(g.date||today())}" required><small>หน้า ${i+1} / ${d.length+(g.id?0:1)}</small></div><textarea name="text" maxlength="4000" placeholder="วันนี้รู้สึกยังไงบ้าง เขียนลงตรงนี้ได้เลย..." required>${E(g.text||'')}</textarea><p class="err" role="alert" style="margin:0"></p><div class="nbf"><button type="button" class="btn g s" data-dp="${i-1}"${i?'':' disabled'}>‹ ก่อนหน้า</button><button class="btn s">บันทึกหน้านี้</button>${g.id?`<button type="button" class="btn g s" data-dd="${E(g.id)}">ลบ</button>`:''}<button type="button" class="btn g s" data-dp="${i+1}"${i<d.length?'':' disabled'}>${i+1==d.length?'หน้าใหม่ ›':'ถัดไป ›'}</button></div></form>`}
+ const st=m.status||'รอตรวจสอบ',nm=((p.prefix||'')+(p.firstTh||'')+' '+(p.lastTh||'')).trim();
+ mount(`<section class="wrap pg"><div class="me glass">${sq(fl.photo)}<div style="flex:1;min-width:0"><b>${E(nm)||'นักศึกษา'}</b><br><small style="overflow-wrap:anywhere">${E([p.fac,p.prog,p.year&&'ชั้นปีที่ '+p.year].filter(Boolean).join(' · ')||m.email)}</small><div class="prog"><i style="width:${pc}%"></i></div><small>กรอกประวัติแล้ว ${pc}%</small></div><span class="tag${st=='ยืนยันสถานะนักศึกษา'?' ok':''}">${E(st)}</span></div>
+ <div class="chips" style="margin-bottom:16px">${TABS.map(([k,l])=>`<a class="chip${k==t?' on':''}" href="#/me/${k}">${l}</a>`).join('')}<a class="chip" href="#/" data-out>ออกจากระบบ</a></div>${b}</section>`)};
 function logout(){S.token='';S.me=null;ls.del('stu_t');location.hash='#/';route()}
 const H={};
 H.hs=f=>{S.q=(f.q?f.q.value:$('#q').value).trim();if(location.hash=='#/faculties')fill();else location.hash='#/faculties'};
@@ -969,20 +986,29 @@ H.prof=async f=>{const d=Object.fromEntries(new FormData(f)),er=f.querySelector(
  er.textContent='';const r=await api('saveProfile',{profile:d});if(!r.ok)return er.textContent=r.msg;Object.assign(S.me.profile,d);toast('บันทึกประวัติเรียบร้อย');V.me('profile')};
 H.gal=async f=>{const er=f.querySelector('.err'),b=f.querySelector('button'),file=f.file.files[0];if(!file)return;if(file.size>8e6)return er.textContent='ไฟล์ใหญ่เกิน 8 MB';
  b.disabled=true;er.textContent='กำลังอัปโหลด...';let data;try{data=await shrink(file,1400)}catch{b.disabled=false;return er.textContent='อ่านไฟล์ไม่สำเร็จ'}
- const r=await api('gAdd',{title:f.title.value.trim(),data});b.disabled=false;if(!r.ok)return er.textContent=r.msg;S.me.gallery.unshift(r.item);toast('เพิ่มผลงานเรียบร้อย');V.me('gallery')};
-H.apply=async f=>{const d=Object.fromEntries(new FormData(f)),er=f.querySelector('.err'),choices=[0,1,2].filter(n=>d['f'+n]!==''&&d['p'+n]).map(n=>({fac:F[d['f'+n]].th,prog:d['p'+n]}));
- if(!choices.length)return er.textContent='เลือกคณะและสาขาอย่างน้อย 1 อันดับ';
- const r=await api('apply',{round:d.round,choices});if(!r.ok)return er.textContent=r.msg;S.me.apps.unshift(r.app);toast('ยื่นใบสมัครเรียบร้อย เลขที่ '+r.app.no);location.hash='#/me/status'};
+ const r=await api('gAdd',{data});b.disabled=false;if(!r.ok)return er.textContent=r.msg;S.me.gallery.unshift(r.item);toast('อัปโหลดรูปแล้ว');V.me('gallery')};
+H.reg=async f=>{const er=f.querySelector('.err'),L=myList(S.me.profile),cs=[...f.querySelectorAll('[name=c]:checked')].map(i=>({code:L[i.value][0],name:L[i.value][1],cr:3}));
+ if(!cs.length)return er.textContent='เลือกอย่างน้อย 1 รายวิชา';er.textContent='';const r=await api('regSave',{term:REGT,courses:cs});if(!r.ok)return er.textContent=r.msg;S.me.regs=r.regs;toast('ลงทะเบียนเรียบร้อย');location.hash='#/me/courses'};
+H.cal=async f=>{const d=Object.fromEntries(new FormData(f)),er=f.querySelector('.err');d.party=f.party.checked;const r=await api('calSave',d);if(!r.ok)return er.textContent=r.msg;
+ S.me.cal=S.me.cal.filter(x=>x.id!=r.item.id).concat(r.item);S.ce='';toast('บันทึกแล้ว');V.me('cal')};
+H.dy=async f=>{const d=Object.fromEntries(new FormData(f)),er=f.querySelector('.err'),r=await api('dSave',d);if(!r.ok)return er.textContent=r.msg;
+ S.me.diary=S.me.diary.filter(x=>x.id!=r.item.id).concat(r.item).sort((a,b)=>a.date.localeCompare(b.date));S.dp=S.me.diary.findIndex(x=>x.id==r.item.id);toast('บันทึกหน้านี้แล้ว');V.me('diary')};
 async function up(i){const f=i.files[0];if(!f)return;if(f.size>8e6)return toast('ไฟล์ใหญ่เกิน 8 MB');let data;try{data=await shrink(f,900)}catch{return toast('อ่านไฟล์ไม่สำเร็จ')}
  toast('กำลังอัปโหลด...');const r=await api('upload',{kind:'photo',data});if(!r.ok)return toast(r.msg);S.me.files.photo=r.url;toast('อัปโหลดเรียบร้อย');V.me('profile')}
 document.addEventListener('submit',e=>{e.preventDefault();H[e.target.dataset.f]?.(e.target)});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.up)up(t);if(t.dataset.fc!=null)dl(t)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.up)up(t);if(t.name=='fac'&&t.form&&t.form.dataset.f=='prof'){const f=F.find(x=>x.th==t.value);t.form.prog.innerHTML='<option value="">เลือก</option>'+(f?f.programs.map(p=>`<option>${E(p.name)}</option>`).join(''):'')}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id=='q'){S.q=t.value.trim();fill()}if(t.name=='dob'&&t.form.age)t.form.age.value=age(t.value)});
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-pre],[data-out],[data-grp],[data-gd]');if(!t)return;
- if(t.dataset.pre)S.pre=+t.dataset.pre;
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-out],[data-grp],[data-gd],[data-dp],[data-dd],[data-ce],[data-cd],[data-cx],[data-cp]');if(!t)return;const o=t.dataset;
+ const rm=async(a,k,id,tab)=>{const r=await api(a,{id});if(!r.ok)return toast(r.msg);S.me[k]=S.me[k].filter(x=>x.id!=id);toast('ลบแล้ว');V.me(tab)};
  if(t.hasAttribute('data-out')){e.preventDefault();logout()}
- if(t.dataset.grp!=null){S.grp=t.dataset.grp;if(location.hash=='#/faculties')fill()}
- if(t.dataset.gd){const r=await api('gDel',{id:t.dataset.gd});if(!r.ok)return toast(r.msg);S.me.gallery=S.me.gallery.filter(g=>g.id!=t.dataset.gd);toast('ลบผลงานแล้ว');V.me('gallery')}});
+ if(o.grp!=null){S.grp=o.grp;if(location.hash=='#/faculties')fill()}
+ if(o.gd)rm('gDel','gallery',o.gd,'gallery');
+ if(o.cd)rm('calDel','cal',o.cd,'cal');
+ if(o.dd){S.dp=Math.max(0,(S.dp??1)-1);rm('dDel','diary',o.dd,'diary')}
+ if(o.dp!=null){S.dp=Math.max(0,+o.dp);V.me('diary')}
+ if(o.ce){S.ce=o.ce;V.me('cal')}
+ if(t.hasAttribute('data-cx')){S.ce='';V.me('cal')}
+ if(o.cp){const r=await api('calDone',{id:o.cp});if(!r.ok)return toast(r.msg);S.me.cal.find(x=>x.id==o.cp).done=r.done;V.me('cal')}});
 /* ================= หมวด "รู้จักสี่ทิศบูรพา": #/about  #/story  #/mission  #/org =================
    แก้ข้อความได้ใน UT (ภาษาไทย) และ UE (ภาษาอังกฤษ)
    ภาพมหาวิทยาลัยใช้เป็นพื้นหลังจาง ๆ เท่านั้น ไม่มีคำบรรยายใต้ภาพ */
