@@ -1930,6 +1930,15 @@ html{font-size:14px}body{font-size:14px}input,select,textarea{font-size:16px}
 }
 @media(max-width:359px){.cuh .brand svg{display:none}}
 </style>
+<style>
+/* แท็บเล็ต (iPad แนวตั้ง): การ์ดหน้าแรกเรียง 6 ช่องแถวเดียวเหมือนในคอม */
+@media(min-width:641px) and (max-width:860px){
+.tls{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:1010px}
+.tl{padding:10px 8px 12px;border-radius:16px;font-size:clamp(.72rem,1.7vw,.95rem)}
+.tl .bg{width:44px;height:44px;border-radius:14px}
+.tl .bg .ci{width:25px;height:25px}
+}
+</style>
 <dialog id="pm" aria-labelledby="pmh" aria-describedby="pms">
 <div class="pm-pb">
  <span class="pm-bdg"><span class="pm-pls"></span><span id="pmb"></span></span>
