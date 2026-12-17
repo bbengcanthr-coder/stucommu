@@ -724,12 +724,12 @@ textarea{width:100%;margin-top:6px;padding:12px 14px;border:0;border-radius:12px
 .ge{width:100%;border:0;border-radius:6px;padding:2px 6px;font:inherit;font-size:.75rem;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;background:#0277bd;cursor:pointer}.ge.k-i{background:#0b8043}.ge.k-p{background:var(--rose)}.ge.done{opacity:.55}
 #cdl{margin:auto;border:0;border-radius:18px;padding:0;width:min(30rem,calc(100% - 24px));max-height:90vh}#cdl>div{padding:18px}#cdl::backdrop{background:#2b2a3166}
 @media(max-width:600px){.gd{min-height:76px;padding:2px}.ge{font-size:.62rem;padding:1px 3px}}
-.nb{position:relative;max-width:38rem;margin:14px auto;perspective:1800px;background:var(--rose2);padding:10px 14px;border-radius:8px 16px 16px 8px;box-shadow:0 24px 40px -22px #0008}
+.dybook{position:relative;max-width:38rem;margin:14px auto;perspective:1800px;background:var(--rose2);padding:10px 14px;border-radius:8px 16px 16px 8px;box-shadow:0 24px 40px -22px #0008}
 .pp{position:relative;z-index:1;background:#fffdf5;padding:22px 20px 16px 52px;border-radius:2px 10px 10px 2px;transform-origin:left;backface-visibility:hidden;box-shadow:3px 3px 0 #eee8d6;font-family:Mali,cursive;color:#27356b}
 .pp::before{content:"";position:absolute;left:10px;top:18px;bottom:18px;width:14px;background:radial-gradient(circle,#7d2a47 5px,#0000 6px) 0 0/14px 32px}.pp::after{content:"";position:absolute;left:40px;top:0;bottom:0;border-left:2px solid #e59aa8}
-.nb textarea,.nb input{font-family:Mali,cursive;color:inherit;background:transparent;border:0;border-radius:0;box-shadow:none}
-.nb textarea{display:block;width:100%;height:448px;resize:none;margin:0;padding:0;font-size:1.05rem;line-height:32px;background:repeating-linear-gradient(#0000 0 31px,#b9cbe6 31px 32px) local}
-.nb input{display:block;width:auto;margin:0 0 10px auto}.pn{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.dybook textarea,.dybook input{font-family:Mali,cursive;color:inherit;background:transparent;border:0;border-radius:0;box-shadow:none}
+.dybook textarea{display:block;width:100%;height:448px;resize:none;margin:0;padding:0;font-size:1.05rem;line-height:32px;background:repeating-linear-gradient(#0000 0 31px,#b9cbe6 31px 32px) local}
+.dybook input{display:block;width:auto;margin:0 0 10px auto}.pn{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
 .pp.gh{position:absolute;inset:10px 14px;pointer-events:none}.pgo{animation:pgo .8s ease-in forwards}.pgi{animation:pgo .8s ease-out reverse}@keyframes pgo{to{transform:rotateY(-110deg);filter:brightness(.82)}}
 
 </style>
@@ -1022,11 +1022,11 @@ function calView(){const C=[...S.me.cal].sort((a,b)=>(a.date+a.time).localeCompa
 const dyL=()=>[...S.me.diary].sort((a,b)=>a.date.localeCompare(b.date));
 function dyView(){const Y=dyL();let i=Y.findIndex(x=>x.id==S.dp);if(i<0)i=Y.length;const e=Y[i]||{},k=e.id||'new',w=(S.dr||(S.dr={}))[k]||{};S.de=e.id||0;
  const nav=(c,id,l,off)=>`<button type="button" class="btn s g ${c}" data-pg="${E(id)}"${off?' disabled':''}>${l}</button>`;
- return`<p class="mut">ไดอารี่ส่วนตัว เห็นได้เฉพาะคุณ</p><div class="nb"><form class="pp" data-f="dia" data-k="${E(k)}"><input name="date" type="date" aria-label="วันที่" value="${E(w.date||e.date||acDay())}" required><textarea name="text" aria-label="ข้อความ" maxlength="4000" placeholder="วันนี้เป็นอย่างไรบ้าง..." required>${E(w.text??e.text??'')}</textarea><p class="err" role="alert"></p><div class="pn"><button class="btn s">บันทึกหน้านี้</button>${e.id?`<button type="button" class="btn s g" data-dx="${E(e.id)}">ฉีกหน้านี้ทิ้ง</button>`:''}<span>หน้า ${i+1}</span></div></form></div><div class="pn">${nav('dv',i?Y[i-1].id:'new','‹ หน้าก่อน',!i)}${nav('dn',Y[i+1]?.id||'new','หน้าถัดไป ›',i>=Y.length)}${nav('',"new",'เปิดหน้าใหม่',i>=Y.length)}</div>`}
+ return`<p class="mut">ไดอารี่ส่วนตัว เห็นได้เฉพาะคุณ</p><div class="dybook"><form class="pp" data-f="dia" data-k="${E(k)}"><input name="date" type="date" aria-label="วันที่" value="${E(w.date||e.date||acDay())}" required><textarea name="text" aria-label="ข้อความ" maxlength="4000" placeholder="วันนี้เป็นอย่างไรบ้าง..." required>${E(w.text??e.text??'')}</textarea><p class="err" role="alert"></p><div class="pn"><button class="btn s">บันทึกหน้านี้</button>${e.id?`<button type="button" class="btn s g" data-dx="${E(e.id)}">ฉีกหน้านี้ทิ้ง</button>`:''}<span>หน้า ${i+1}</span></div></form></div><div class="pn">${nav('dv',i?Y[i-1].id:'new','‹ หน้าก่อน',!i)}${nav('dn',Y[i+1]?.id||'new','หน้าถัดไป ›',i>=Y.length)}${nav('',"new",'เปิดหน้าใหม่',i>=Y.length)}</div>`}
 function turn(id){const o=$('.pp'),Y=dyL(),at=k=>{const x=Y.findIndex(v=>v.id==k);return x<0?Y.length:x},fw=at(id)>at(o.dataset.k),g=o.cloneNode(true);g.elements.text.value=o.elements.text.value;g.elements.date.value=o.elements.date.value;
  S.dp=id;V.me('diary');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const n=$('.pp'),a=fw?g:n;g.inert=true;delete g.dataset.f;g.classList.add('gh');g.style.zIndex=fw?2:0;n.parentNode.append(g);a.classList.add(fw?'pgo':'pgi');a.onanimationend=()=>{g.remove();n.classList.remove('pgi')}}
-let tx=null;addEventListener('touchstart',e=>tx=e.target.closest('.nb')?e.touches[0].clientX:null,{passive:true});
+let tx=null;addEventListener('touchstart',e=>tx=e.target.closest('.dybook')?e.touches[0].clientX:null,{passive:true});
 addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70)$(d<0?'.dn':'.dv')?.click()});
 addEventListener('hashchange',()=>{S.mt=S.cs=0});
 document.addEventListener('input',e=>{const f=e.target.closest('.pp');if(f)S.dr[f.dataset.k]={date:f.elements.date.value,text:f.elements.text.value}});
