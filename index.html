@@ -767,7 +767,7 @@ new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(walk))).observe(docume
 <script>
 const API_URL='https://script.google.com/macros/s/AKfycbz1VQ1WRLvvcR6cVb7KCI3-SVIPMjzQGEX0suyAEzKQKwcbwfLK3R_mo15PmaLfZI96-A/exec';/* วาง Web App URL ของ Apps Script ที่นี่ */
 /* สวิตช์ระบบสมัครบัญชี/เข้าสู่ระบบ: false = ปิดปรับปรุง (แสดงหน้าแจ้งปิดปรับปรุง) ตั้งเป็น true เมื่อพร้อมเปิดใช้งาน */
-const AUTH_OPEN=false;
+const AUTH_OPEN=true;
 const D=JSON.parse(document.getElementById('d').textContent),F=D.faculties;
 const G={social:'สังคมศาสตร์และธุรกิจ',scitech:'วิทยาศาสตร์และเทคโนโลยี',arts:'ศิลปะและการออกแบบ',health:'วิทยาศาสตร์สุขภาพ'};
 /* สีประจำคณะ — คีย์ = รหัสคณะ แก้สีได้ที่นี่ที่เดียว */
