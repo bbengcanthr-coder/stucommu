@@ -2329,6 +2329,24 @@ input[type=file]{padding:10px;max-width:100%}
 }
 @media(hover:none){.btn:hover,.chip:hover{transform:none}}
 </style>
+<style id="spc">
+/* ---------- ระยะห่างระหว่างส่วนต่าง ๆ (ทั้งเว็บ) ----------
+   ปรับให้กระชับขึ้น: เดิมแต่ละส่วนเว้นบน-ล่างมาก ทำให้ช่องว่างระหว่างส่วนห่างถึง 120–280px
+   ต้องการปรับระยะ แก้ได้ที่บล็อกนี้ที่เดียว */
+.cu{padding:clamp(26px,3.6vw,48px) 0}
+.us .sx{padding:clamp(40px,4.6vw,64px) 0}
+.ucl{padding:clamp(44px,5.4vw,80px) 0}
+.uh{padding-bottom:clamp(36px,4vw,56px)}
+@media(min-width:641px){
+.bn{padding-top:clamp(20px,2.4vw,32px)}
+.rk{padding-top:clamp(16px,2vw,28px)}
+.dc{padding:clamp(44px,6vw,84px) 0}
+footer.cf{padding-top:clamp(36px,4.4vw,60px)}
+.pg{padding-bottom:clamp(48px,6vw,72px)}
+}
+/* ส่วนค้นหารายชื่อนักศึกษา: พื้นหลังขาวล้วน */
+.gs{background:#fff}
+</style>
 <dialog id="pm" aria-labelledby="pmh" aria-describedby="pms">
 <div class="pm-pb">
  <span class="pm-bdg"><span class="pm-pls"></span><span id="pmb"></span></span>
