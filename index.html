@@ -785,6 +785,69 @@ html{font-size:14px}body{font-size:14px}input,select,textarea{font-size:16px}
 .rcpb{overflow:auto;padding:12px;flex:1}.rcpb img{display:block;width:100%;height:auto;box-shadow:0 6px 24px #0003}
 .rcpa{display:flex;gap:8px;justify-content:center;padding:10px;background:#fff}
 </style>
+<style id="sbu-tt">
+/* ===== ตารางเรียนแบบระบบทะเบียน: หัวข้อมูลนักศึกษา + ตาราง วัน x เวลา ===== */
+.tti{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:0 24px;margin:8px 0 14px;padding:8px 16px;border-radius:var(--r);background:rgba(255,255,255,.65);border:1px solid rgba(101,99,110,.15)}
+.tti>div{display:grid;grid-template-columns:6.8rem minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px dashed rgba(101,99,110,.22)}
+.tti dt{color:var(--gr);font-size:.86rem}.tti dd{margin:0;font-weight:500;color:var(--rose2);overflow-wrap:anywhere}
+.tgw{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin-top:10px;border:1px solid #cfcbd4;border-radius:12px;background:#fff}
+.tg{display:grid;grid-template-columns:4.6rem repeat(var(--u),minmax(1.9rem,1fr));grid-template-rows:auto;grid-auto-rows:minmax(4rem,auto);min-width:calc(4.6rem + var(--u) * 1.9rem);font-size:.8rem}
+.tg>b{display:grid;place-items:center;padding:6px 3px;text-align:center;font-weight:600;line-height:1.25}
+.tg>b.th{background:#4f4d56;color:#fff;font-size:.72rem;font-weight:500;border-left:1px solid #ffffff26}
+.tg>b.dn{position:sticky;left:0;z-index:2;background:#f3f1f5;border-top:1px solid #dcd8df;border-right:1px solid #dcd8df;color:var(--ink)}
+.tg>b.th.dn{background:#4f4d56;color:#fff;z-index:3;border-left:0}
+.tg>i{border-top:1px solid #e7e4ea;border-left:1px solid #e7e4ea}
+.tgk{position:relative;z-index:1;min-width:0;margin:3px 2px;padding:5px 4px;border-radius:8px;border:1px solid var(--kl);border-left-width:4px;background:var(--kb);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;line-height:1.3;overflow:hidden}
+.tgk.cl{outline:2px dashed #d32f2f;outline-offset:-3px}
+.tgk small{font-size:.7rem;color:#3d3a48;overflow-wrap:anywhere}
+.kc{border:0;background:none;padding:0;margin:0;font:inherit;font-weight:700;color:#1d3a8a;text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
+.kc:hover{color:var(--rose2)}
+.tgk .kc{white-space:normal}
+.ttn{font-size:.8rem;margin-top:8px}
+.ttl{min-width:20rem;table-layout:fixed;font-size:.86rem}
+.ttl col.a{width:7.6rem}.ttl col.d{width:4.6rem}
+.ttl th{background:#4f4d56;color:#fff;font-weight:500;padding:8px}
+.ttl td{padding:9px 8px;overflow-wrap:anywhere}
+.ttl td small{display:block;color:var(--gr);font-size:.76rem;line-height:1.4}
+/* หน้าต่างรายละเอียดรายวิชา */
+.kdl{margin:auto;border:0;border-radius:18px;padding:0;width:min(32rem,calc(100% - 24px));max-height:90vh;box-shadow:0 30px 60px -20px #0006}
+.kdl::backdrop{background:#2b2a3166}
+.kdl>div{padding:18px 20px 20px}
+.kdl .kdn{font-size:1.08rem;font-weight:600;margin:8px 0 10px;line-height:1.45}
+.kdd{margin:0;display:grid}
+.kdd>div{display:grid;grid-template-columns:7.6rem minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid rgba(101,99,110,.15)}
+.kdd dt{color:var(--gr);font-size:.86rem}.kdd dd{margin:0;font-weight:500;overflow-wrap:anywhere}.kdd dd small{display:block;margin-top:2px;font-weight:400;font-size:.8rem;color:var(--gr)}
+/* อาจารย์ที่ปรึกษา */
+.avm{display:flex;gap:14px;align-items:center}.avm small{display:block}
+.avl{margin:10px 0 2px;padding-left:1.5em;display:grid;gap:5px}.avl li.me{font-weight:600;color:var(--rose2)}.avl small{color:var(--gr)}
+/* ===== เมนูนักศึกษาแถบซ้าย (มือถือ/แท็บเล็ต) แบบระบบทะเบียน · จอคอมยังใช้แถบชิปเดิม ===== */
+.sbm{display:none}
+@media(max-width:860px){
+ .sbx{display:grid;grid-template-columns:clamp(100px,28vw,168px) minmax(0,1fr);gap:10px;align-items:start}
+ .sbc{min-width:0}
+ .sbc>.chips.mc{display:none}
+ .sbm{display:flex;flex-direction:column;gap:3px;position:sticky;top:calc(env(safe-area-inset-top) + 74px);max-height:calc(100svh - env(safe-area-inset-top) - 90px);overflow-y:auto;scrollbar-width:none;padding:10px 6px 12px;border-radius:12px;background:linear-gradient(180deg,#5c5a63,#46444d);box-shadow:0 14px 30px -18px #0009,inset 0 1px 0 #ffffff1f}
+ .sbm::-webkit-scrollbar{display:none}
+ .sbh{display:grid;justify-items:center;gap:1px;padding:2px 2px 9px;margin-bottom:2px;border-bottom:1px solid #ffffff26;color:#fff;text-align:center;line-height:1.2}
+ .sbh svg{width:30px;height:35px;color:#f3c6d7;margin-bottom:3px}
+ .sbh b{font-size:.72rem;font-weight:600}.sbh small{font-size:.6rem;color:#ffffffb3}
+ .sbm .gp{display:block;height:5px}
+ .sbm a{display:flex;align-items:center;gap:6px;min-height:34px;padding:5px 7px;border-radius:6px;border:1px solid #2f2d35;background:linear-gradient(180deg,#7a7882,#5d5b65);box-shadow:inset 0 1px 0 #ffffff40;color:#fff;font-size:.74rem;font-weight:500;line-height:1.25;overflow-wrap:anywhere;transition:transform .15s}
+ .sbm a::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:#f3c6d7}
+ .sbm a.x::before{content:"×";width:auto;height:auto;background:none;font-size:1rem;line-height:1;color:#fff}
+ .sbm a.on{background:linear-gradient(180deg,#d0588a,#9d3558);border-color:#7d2a47}
+ .sbm a.on::before{background:#fff}
+ .sbm a:active{transform:scale(.97)}
+ /* เนื้อหาข้างเมนู: ลดจำนวนคอลัมน์ให้พอดีพื้นที่ที่เหลือ */
+ .sbc .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sbc .fg{grid-template-columns:1fr}
+ .sbc .pf:not(:has(form)) .pk{grid-template-columns:1fr}
+ .sbc .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tti{grid-template-columns:1fr;padding:6px 12px}.tti>div{grid-template-columns:5.8rem minmax(0,1fr)}
+ .tg{font-size:.74rem}
+}
+@media(max-width:640px){.tti dt,.tti dd{font-size:.8rem}.kdd>div{grid-template-columns:6.2rem minmax(0,1fr)}.ttl{font-size:.8rem}.ttl col.a{width:6.6rem}.ttl col.d{width:3.6rem}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -833,7 +896,7 @@ new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(walk))).observe(docume
 })();
 </script>
 <script>
-const API_URL='https://script.google.com/macros/s/AKfycby7Cf-l4v6f3r1iXI3te-qSBYDDWALM7vmEEWiZi4mKqhFrH0hAb184wcGx4j6WU1mA2g/exec';/* วาง Web App URL ของ Apps Script ที่นี่ */
+const API_URL='https://script.google.com/macros/s/AKfycbwUB4BgMUSQurfPPLeDSbTkfh32TwcCQ8iOtfL21zhUfb4Ipwx6hvPu746-8HscQV_MFg/exec';/* วาง Web App URL ของ Apps Script ที่นี่ */
 /* สวิตช์ระบบสมัครบัญชี/เข้าสู่ระบบ: false = ปิดปรับปรุง (แสดงหน้าแจ้งปิดปรับปรุง) ตั้งเป็น true เมื่อพร้อมเปิดใช้งาน */
 const AUTH_OPEN=true;
 const D=JSON.parse(document.getElementById('d').textContent),F=D.faculties;
@@ -852,7 +915,7 @@ const SC=[['ข้อมูลส่วนตัว',[['prefix','คำนำห
 const KEYS=SC.flatMap(g=>g[1].map(f=>f[0])).filter(k=>k!='club'&&k!='wealth');
 const fpF=n=>F.find(f=>f.th==n),fpP=(n,m)=>(fpF(n)||{programs:[]}).programs.find(p=>p.name==m),fpL=n=>(fpF(n)||{programs:[]}).programs.map(p=>p.name),fpY=(n,m)=>Array.from({length:(fpP(n,m)||{years:0}).years},(_,i)=>String(i+1)),fpV=k=>{const p=S.me.profile;return p[k]||(k=='fac'&&F[S.pre]?F[S.pre].th:'')};
 const fpO=(a,v)=>'<option value="">เลือก</option>'+a.map(x=>`<option${x==v?' selected':''}>${E(x)}</option>`).join('');
-const TABS=[['profile','ประวัติ','id'],['gallery','แกลเลอรี','img'],['reg','ลงทะเบียน','book'],['grade','ผลการเรียน','list'],['cal','ปฏิทิน','list'],['diary','ไดอารี่','book'],['fee','ค่าเทอม/สถานะ','list']];
+const TABS=[['profile','ประวัติ','id'],['gallery','แกลเลอรี','img'],['reg','ลงทะเบียน','book'],['grade','ผลการเรียน','list'],['adv','อาจารย์ที่ปรึกษา','user'],['cal','ปฏิทิน','list'],['diary','ไดอารี่','book'],['fee','ค่าเทอม/สถานะ','list']];
 const ls={get:k=>{try{return localStorage.getItem(k)||''}catch{return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
 const S={q:'',grp:'',pre:-1,me:null,token:ls.get('stu_t')};
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1028,11 +1091,11 @@ V.me=async t=>{
   if(t=='cal')b=calView();
 
 
-  if(t=='diary')b=dyView();if(t=='fee')b=feeView();
+  if(t=='diary')b=dyView();if(t=='fee')b=feeView();if(t=='adv')b=advView();
 
  const st=S.me.status||'รอตรวจสอบ';
  mount(`<section class="wrap pg"><div class="me glass"><div class="av">${fl.photo?`<img src="${E(fl.photo)}" alt="">`:ic('user')}</div><div style="flex:1;min-width:0"><b>${E(((p.firstTh||'')+' '+(p.lastTh||'')).trim())||'นักศึกษา'}</b><br><small style="overflow-wrap:anywhere">${E([p.fac,p.prog,p.year&&'ปี '+p.year].filter(Boolean).join(' · ')||S.me.email)}</small><div class="prog"><i style="width:${pc}%"></i></div><small>กรอกประวัติแล้ว ${pc}%</small></div><span class="tag${st=='ยืนยันสถานะนักศึกษา'?' ok':''}">${E(st)}</span></div>
- <div class="chips" style="margin-bottom:16px">${TABS.map(([k,l])=>`<a class="chip${k==t?' on':''}" href="#/me/${k}">${k=='reg'&&S.me.regs.length&&!S.re?'ตารางเรียนนักศึกษา':l}</a>`).join('')}<a class="chip" href="#/" data-out>ออกจากระบบ</a></div>${S.old&&['reg','grade','cal','diary'].includes(t)?'<div class="note" style="margin-bottom:14px">ฐานข้อมูล (Apps Script) ยังเป็นเวอร์ชันเก่า จึงยังไม่มีข้อมูลหมวดนี้ กรุณาวางโค้ดใหม่ รัน setup() แล้ว Deploy &gt; จัดการการทำให้ใช้งานได้ &gt; แก้ไข &gt; เวอร์ชันใหม่':''}${b}</section>`);
+ <div class="sbx">${sbNav(t)}<div class="sbc"><div class="chips mc" style="margin-bottom:16px">${TABS.map(([k,l])=>`<a class="chip${k==t?' on':''}" href="#/me/${k}">${k=='reg'&&S.me.regs.length&&!S.re?'ตารางเรียนนักศึกษา':l}</a>`).join('')}<a class="chip" href="#/" data-out>ออกจากระบบ</a></div>${S.old&&['reg','grade','cal','diary'].includes(t)?'<div class="note" style="margin-bottom:14px">ฐานข้อมูล (Apps Script) ยังเป็นเวอร์ชันเก่า จึงยังไม่มีข้อมูลหมวดนี้ กรุณาวางโค้ดใหม่ รัน setup() แล้ว Deploy &gt; จัดการการทำให้ใช้งานได้ &gt; แก้ไข &gt; เวอร์ชันใหม่':''}${b}</div></div></section>`);
   if(t=='reg')rgDraw()};
 function fpSync(f){const e=f.elements,pn=fpP(e.fac.value,e.prog.value)?e.prog.value:'';e.prog.innerHTML=fpO(fpL(e.fac.value),pn);e.year.innerHTML=fpO(fpY(e.fac.value,pn),e.year.value)}
 /* ผลการเรียน / ปฏิทิน / ลงทะเบียน: ตรงกับชีท เกรด ปฏิทิน ลงทะเบียน ใน Apps Script */
@@ -1040,7 +1103,14 @@ const acGP={A:4,'B+':3.5,B:3,'C+':2.5,C:2,'D+':1.5,D:1,F:0},acTM=t=>{const[a,b]=
 const acDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date()),acDth=d=>{const x=new Date(d+'T00:00:00');return isNaN(x)?d:x.toLocaleDateString(LANG=='en'?'en-GB':'th-TH',{day:'numeric',month:'short',year:'numeric'})},acTg=(t,c='')=>`<span class="tag${c}">${t}</span>`;
 /* ไม่มีตารางสอนจริงในข้อมูลเว็บ: เซค 1-3 และเวลาเรียนสร้างคงที่จากรหัสวิชา (วัน จ-ส x 3 คาบ) ส่งเป็น sec/slot ให้ regSave */
 const acSL=['จ','อ','พ','พฤ','ศ','ส'],acPD=['08:30-11:30','12:30-15:30','16:00-19:00'],acDE=['Mon','Tue','Wed','Thu','Fri','Sat'],acDT=['จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'],acCr=c=>parseInt(D.cr[c])||3;
-const acSlot=(c,s)=>{let h=7;for(const k of c)h=(h*31+k.charCodeAt(0))>>>0;return acSL[(h+s*2)%6]+' '+acPD[((h>>>4)+s)%3]},acDy=s=>{const[d,t]=s.split(' '),i=acSL.indexOf(d);return i<0?s:(LANG=='en'?acDE[i]:'วัน'+acDT[i])+' '+t};
+/* เวลาเรียน: วิชาทั่วไปเรียนสัปดาห์ละครั้ง ครั้งละ 3 ชม. (สูตรเดิม เวลาไม่เปลี่ยน) · วิชาหลักของคณะ/สาขาบางตัวเรียนสัปดาห์ละ 2 ครั้ง
+   - วิชาบรรยาย 3(3-0-6) และ 3(2-2-5) ราวครึ่งหนึ่ง: 2 วันคู่ (จ-พ, อ-พฤ, พ-ศ, จ-พฤ, อ-ศ) วันละ 1.5 ชม. เวลาเดียวกัน · วิชา 4(3-3-6): 2 วันคู่ วันละ 3 ชม.
+   - หลายช่วงเก็บคั่นด้วยจุลภาค เช่น "จ 08:30-10:00,พ 08:30-10:00" (ไม่เกิน 30 ตัวอักษรตามชีท) และตรวจเวลาชนกันทีละช่วงด้วย acOv
+   - ปรับสัดส่วนวิชาที่เรียน 2 ครั้งได้ที่เลข 55 (ร้อยละ) ใน acTw */
+const acDP=[['จ','พ'],['อ','พฤ'],['พ','ศ'],['จ','พฤ'],['อ','ศ']],acHB=['08:30-10:00','10:00-11:30','12:30-14:00','14:00-15:30','16:00-17:30','17:30-19:00'];
+const acTw=c=>{const x=acCX()[c];return!!x&&x.kind!='ge'&&(x.t=='4'||((x.t==''||x.t=='L')&&acH(c+'|2x')%100<55))};
+const acSlot=(c,s)=>{let h=7;for(const k of c)h=(h*31+k.charCodeAt(0))>>>0;if(!acTw(c))return acSL[(h+s*2)%6]+' '+acPD[((h>>>4)+s)%3];const tm=acCX()[c].t=='4'?acPD[((h>>>4)+s)%3]:acHB[((h>>>4)+s)%6];return acDP[(h+s*2)%5].map(d=>d+' '+tm).join(',')},acDy=s=>String(s).split(',').map(x=>{const[d,t]=x.trim().split(' '),i=acSL.indexOf(d);return i<0?x.trim():(LANG=='en'?acDE[i]:'วัน'+acDT[i])+' '+t}).join(', ');
+const acM=s=>String(s||'').split(',').map(x=>/^(\S+) (\d\d):(\d\d)-(\d\d):(\d\d)$/.exec(x.trim())).filter(Boolean).map(m=>({d:m[1],a:+m[2]*60+ +m[3],b:+m[4]*60+ +m[5]})),acOv=(x,y)=>(!!x&&x===y)||acM(x).some(p=>acM(y).some(q=>p.d==q.d&&p.a<q.b&&q.a<p.b));
 let acFE;const rgFE=()=>acFE||(acFE=(()=>{const s={};return[...Object.values(D.ge.th).flat(),...F.flatMap(f=>Object.values(f.core).flat())].filter(c=>c[0]&&c[0]!='–'&&!s[c[0]]&&(s[c[0]]=1)).map(c=>({code:c[0],name:c[1],cr:acCr(c[2]),t:c[2]}))})());
 /* อาจารย์ผู้สอนและอาคารเรียน: ไม่มีตารางสอนจริงในข้อมูลเว็บ จึงสร้างคงที่จาก รหัสวิชา+สาขา+เซค (รายชื่ออาจารย์ต่อหมวดวิชา วิชาเดียวกันต่างสาขาอาจได้อาจารย์ต่างคน และอาจารย์คนเดียวสอนหลายวิชา) */
 const RG_ED=3,rgEd=t=>Math.max(0,...S.me.regs.filter(r=>r.term==t).map(r=>r.ed||0)),rgNote=()=>{const t=S.rg.term;return S.me.regs.some(r=>r.term==t)?`<p class="mut" style="margin-top:12px">สิทธิ์แก้ไขการลงทะเบียนคงเหลือ ${RG_ED-rgEd(t)} จาก ${RG_ED} ครั้ง (กดยืนยันแล้วนับเป็น 1 ครั้ง)</p>`:''},RG_MAX=22,rgCr=()=>Object.values(S.rg.pick).reduce((s,x)=>s+x.cr,0);
@@ -1062,18 +1132,18 @@ const rgIn=(code,name,t,s)=>{const p=S.me.profile,pr=fpP(p.fac,p.prog)||{};retur
 const rgRI=r=>r.tch&&r.rm?r:Object.assign({},r,r.tch?{}:{tch:rgIn(r.code,r.name,'',r.sec||1).tch},r.rm?{}:{rm:rgIn(r.code,r.name,'',r.sec||1).rm});
 const rgSm=(c,s)=>{const i=rgIn(c.code,c.name,c.t,s);return`<small>${E(i.tch)}</small><small>${E(i.rm)}</small>`};
 function rgAuto(){const g=S.rg,R=rgR(),ok={};R.forEach(c=>ok[c.code]=1);g.au=g.au||{};Object.keys(g.au).forEach(k=>{if(!ok[k]){delete g.pick[k];delete g.au[k]}});
- R.forEach(c=>{if(g.pick[c.code])return;const used=Object.keys(g.pick).map(k=>acSlot(k,g.pick[k].sec)),s=[1,2,3].find(n=>!used.includes(acSlot(c.code,n)))||1;g.pick[c.code]={sec:s,name:c.name,cr:c.cr,t:c.t};g.au[c.code]=1})}
+ R.forEach(c=>{if(g.pick[c.code])return;const used=Object.keys(g.pick).map(k=>acSlot(k,g.pick[k].sec)),s=[1,2,3].find(n=>!used.some(u=>acOv(u,acSlot(c.code,n))))||1;g.pick[c.code]={sec:s,name:c.name,cr:c.cr,t:c.t};g.au[c.code]=1})}
 function rgInit(){const[y,m]=acDay().split('-').map(Number),p=S.me.profile;S.rg={term:m<5?`1/${y+543}`:`1/${y+544}`,yr:+p.year||1,pick:{},q:''};rgLoad()}
 function rgLoad(){const g=S.rg;g.pick={};S.me.regs.filter(r=>r.term==g.term).forEach(r=>g.pick[r.code]={sec:r.sec||1,name:r.name,cr:r.cr})}
 function rgR(){const g=S.rg,p=S.me.profile,f=fpF(p.fac),r=f&&fpP(p.fac,p.prog),s={};return r?(yrs(f,r)[Math.min(g.yr,r.years)-1]||[]).filter(c=>c[0]!='–'&&!s[c[0]]&&(s[c[0]]=1)).map(c=>({code:c[0],name:c[1],cr:acCr(c[2]),t:c[2]})):[]}
 function rgDraw(){const b=$('#rgBox');if(!b)return;rgAuto();const g=S.rg,p=S.me.profile,r=fpP(p.fac,p.prog),be=+acDay().slice(0,4)+543,ts=[...new Set([1,2].flatMap(n=>[0,1].map(d=>`${n}/${be+d}`)).concat(S.me.regs.map(x=>x.term),g.term))].sort((x,y)=>acTM(x)-acTM(y)),K=Object.keys(g.pick),R=rgR(),own={},q=(g.q||'').trim().toLowerCase();R.forEach(c=>own[c.code]=1);
- const sl=c=>acSlot(c,g.pick[c].sec),cfl=(c,s)=>{const x=K.find(k=>k!=c&&sl(k)==acSlot(c,s));return x?g.pick[x].name:''},
- card=c=>{const k=g.pick[c.code];return`<div class="card glass"><div class="t"><b>${E(c.name)}</b></div><div class="m"><span>${E(c.code)}</span><span>${c.cr} หน่วยกิต</span>${own[c.code]?'<span class="tag">วิชาหลัก (บังคับ)</span>':''}</div><div class="scs">${[1,2,3].map(s=>{const x=cfl(c.code,s),on=k&&k.sec==s;return`<button type="button" class="sec${on?' on':''}" data-rs="${E(c.code)}" data-sv="${s}"${x&&!on?' disabled':''}><b>เซค ${s}</b><span>${acDy(acSlot(c.code,s))}</span>${rgSm(c,s)}${x&&!on?`<small>ชนกับ ${E(x)}</small>`:''}</button>`}).join('')}</div></div>`},
- pk=K.filter(c=>!own[c]).map(c=>({code:c,name:g.pick[c].name,cr:g.pick[c].cr,t:g.pick[c].t})),FE=pk.concat(rgFE().filter(c=>!own[c.code]&&!g.pick[c.code]&&(!q||(c.code+' '+c.name).toLowerCase().includes(q)))).slice(0,30),cf={};
- K.forEach(c=>(cf[sl(c)]=cf[sl(c)]||[]).push(g.pick[c].name));const bad=Object.values(cf).filter(a=>a.length>1).map(a=>a.join(' / ')).join('; ');
+ const sl=c=>acSlot(c,g.pick[c].sec),cfl=(c,s)=>{const x=K.find(k=>k!=c&&acOv(sl(k),acSlot(c,s)));return x?g.pick[x].name:''},
+ card=c=>{const k=g.pick[c.code];return`<div class="card glass"><div class="t"><b>${E(c.name)}</b></div><div class="m"><span>${E(c.code)}</span><span>${c.cr} หน่วยกิต</span>${acTw(c.code)?'<span>เรียนสัปดาห์ละ 2 ครั้ง</span>':''}${own[c.code]?'<span class="tag">วิชาหลัก (บังคับ)</span>':''}</div><div class="scs">${[1,2,3].map(s=>{const x=cfl(c.code,s),on=k&&k.sec==s;return`<button type="button" class="sec${on?' on':''}" data-rs="${E(c.code)}" data-sv="${s}"${x&&!on?' disabled':''}><b>เซค ${s}</b><span>${acDy(acSlot(c.code,s))}</span>${rgSm(c,s)}${x&&!on?`<small>ชนกับ ${E(x)}</small>`:''}</button>`}).join('')}</div></div>`},
+ pk=K.filter(c=>!own[c]).map(c=>({code:c,name:g.pick[c].name,cr:g.pick[c].cr,t:g.pick[c].t})),FE=pk.concat(rgFE().filter(c=>!own[c.code]&&!g.pick[c.code]&&(!q||(c.code+' '+c.name).toLowerCase().includes(q)))).slice(0,30);
+ const bad=K.flatMap((c,i)=>K.slice(i+1).filter(k=>acOv(sl(c),sl(k))).map(k=>g.pick[c].name+' / '+g.pick[k].name)).join('; ');
  b.innerHTML=`<div class="fg"><label>ภาคเรียน<select data-rt>${ts.map(x=>`<option${x==g.term?' selected':''}>${x}</option>`).join('')}</select></label>${r?`<label>ชั้นปีของรายวิชา<select data-ry>${fpY(p.fac,p.prog).map(y=>`<option${y==Math.min(g.yr,r.years)?' selected':''}>${y}</option>`).join('')}</select></label>`:''}</div>${r?'':'<div class="note" style="margin:14px 0">เลือกคณะ สาขา และชั้นปีในหน้าประวัติก่อน เพื่อแสดงรายวิชา <a href="#/me/profile">ไปที่หน้าประวัติ</a></div>'}<div class="list">${R.map(card).join('')}</div>`;
  $('#rgFl').innerHTML=FE.map(card).join('')||'<p class="mut">ไม่พบวิชา</p>';
- $('#rgSum').innerHTML=`${rgNote()}<p class="mut" style="margin-top:12px">รวม ${K.length} วิชา · ${K.reduce((s,c)=>s+g.pick[c].cr,0)} หน่วยกิต (สูงสุด ${RG_MAX})</p>${bad?`<p class="err">เวลาเรียนชนกัน: ${E(bad)}</p>`:''}<h3 style="font-size:1rem">ตารางเรียนรายสัปดาห์</h3><div class="scht"><table style="min-width:30rem"><tr><th></th>${acSL.map((d,i)=>`<th>${LANG=='en'?acDE[i]:d}</th>`).join('')}</tr>${acPD.map(pd=>`<tr><td class="c">${pd}</td>${acSL.map(d=>`<td>${K.filter(c=>sl(c)==d+' '+pd).map(c=>`<span class="tag">${E(c)}</span>`).join(' ')}</td>`).join('')}</tr>`).join('')}</table></div>`}
+ $('#rgSum').innerHTML=`${rgNote()}<p class="mut" style="margin-top:12px">รวม ${K.length} วิชา · ${K.reduce((s,c)=>s+g.pick[c].cr,0)} หน่วยกิต (สูงสุด ${RG_MAX})</p>${bad?`<p class="err">เวลาเรียนชนกัน: ${E(bad)}</p>`:''}<h3 style="font-size:1rem">ตารางเรียนรายสัปดาห์</h3>${ttGrid(K.map(c=>({code:c,name:g.pick[c].name,sec:g.pick[c].sec,cr:g.pick[c].cr,slot:sl(c),rm:rgIn(c,g.pick[c].name,g.pick[c].t,g.pick[c].sec).rm})),'')}`}
 const rgS=()=>{const m={};S.me.regs.forEach(r=>(m[r.term]=m[r.term]||[]).push(r));return Object.keys(m).sort((x,y)=>acTM(x)-acTM(y)).map(t=>`<h3><span>ภาคเรียน</span> ${E(t)}</h3><div class="scht"><table><tr><th>รหัส</th><th>รายวิชา</th><th>เซค</th><th>เวลาเรียน</th><th class="r">หน่วยกิต</th></tr>${m[t].map(r=>`<tr><td class="c">${E(r.code)}</td><td>${E(r.name)}<small style="display:block">${E(rgRI(r).tch)} · ${E(rgRI(r).rm)}</small></td><td>${r.sec||'–'}</td><td>${E(acDy(r.slot||'–'))}</td><td class="r">${r.cr}</td></tr>`).join('')}</table></div>`).join('')||'<p class="mut" style="margin-top:14px">ยังไม่มีรายวิชาที่ลงทะเบียน</p>'};
 /* ปฏิทินปี 2570 (พ.ศ.) = 2027: กดวันเพื่อเพิ่มกิจกรรม · วันสำคัญเก็บเป็นหัวข้อขึ้นต้น "★ " (ชีทไม่มีช่องประเภท) · ตี้ครบ 3 ครั้ง = 1 เลเวล */
 const CY=2027,acLv=['สายโฮมบอดี้','สายชิลล์','ขาประจำ','สายปาร์ตี้','ตัวตึงสายตี้','เจ้าแม่เจ้าพ่อตี้','ตำนานแห่งตี้'],acKd=x=>x.party?'p':x.title.startsWith('★ ')?'i':'a',acTt=x=>x.title.replace(/^★ /,'');
@@ -1084,8 +1154,98 @@ function rgView(){if(!S.rg)rgInit();const T=[...new Set(S.me.regs.map(r=>r.term)
 function ttView(T){const t=S.tt,A=S.me.regs.filter(r=>r.term==t),c=S.mt||(S.mt={}),M=c[t];
  if(M===undefined){c[t]=null;api('mates',{term:t}).then(r=>{c[t]=r;if(location.hash=='#/me/reg')V.me('reg')})}
  const who=k=>{if(!M)return'<p class="mut">กำลังโหลดรายชื่อ...</p>';if(!M.ok)return`<p class="err">โหลดรายชื่อไม่ได้: ${E(M.msg)}</p>`;const a=M.mates[k]||[];return a.length?`<p>เพื่อน ${a.length} คน</p><ul>${a.map(x=>`<li>${E(x.name)} <small>${E([x.prog,x.year&&'ปี '+x.year].filter(Boolean).join(' · '))}</small></li>`).join('')}</ul>`:'<p class="mut">ยังไม่มีเพื่อนในเซคนี้</p>'};
- return`<h3 style="margin-top:0">ตารางเรียนนักศึกษา</h3><label>ภาคเรียน<select data-tt>${T.map(x=>`<option${x==t?' selected':''}>${E(x)}</option>`).join('')}</select></label><div class="scht"><table class="tt"><tr><th>เวลา</th>${acDT.map(d=>`<th>${d}</th>`).join('')}</tr>${acPD.map(p=>`<tr><td class="c">${p}</td>${acSL.map(d=>`<td>${A.filter(r=>r.slot==d+' '+p).map(r=>`<div><b>${E(r.name)}</b><small>${E(r.code)} · เซค ${r.sec}</small><small>${E(rgRI(r).rm)}</small></div>`).join('')}</td>`).join('')}</tr>`).join('')}</table></div>
+ return`<h3 style="margin-top:0">ตารางเรียนของรายวิชาที่ลงทะเบียนไว้แล้ว</h3>${ttHead(t)}<label>ภาคเรียน<select data-tt>${T.map(x=>`<option${x==t?' selected':''}>${E(x)}</option>`).join('')}</select></label>${ttGrid(A.map(rgRI),t)}<p class="mut ttn">* ข้อมูลที่ปรากฏในตารางเรียนประกอบด้วย รหัสวิชา-กลุ่ม (จำนวนหน่วยกิต) กลุ่ม, ห้องเรียน ตามลำดับ · แตะรหัสวิชาเพื่อดูรายละเอียด</p>${ttList(A,t)}
  <h3>เพื่อนร่วมเซคแต่ละวิชา</h3>${A.map(r=>`<details class="card glass"><summary><b>${E(r.name)}</b> <small>${E(r.code)} · เซค ${r.sec} · ${E(acDy(r.slot||'–'))} · ${r.cr} หน่วยกิต</small><small style="display:block">${E(rgRI(r).tch)} · ${E(rgRI(r).rm)}</small></summary>${who(r.code)}</details>`).join('')}<p class="mut">รวม ${A.length} วิชา · ${A.reduce((s,r)=>s+r.cr,0)} หน่วยกิต</p>${rgEd(t)>=RG_ED?`<div class="note">ใช้สิทธิ์แก้ไขการลงทะเบียนครบ ${RG_ED} ครั้งแล้ว ระบบล็อกการแก้ไขของภาคเรียนนี้</div>`:`<button type="button" class="btn g" data-re>แก้ไขการลงทะเบียน (เหลือ ${RG_ED-rgEd(t)} จาก ${RG_ED} ครั้ง)</button>`}`}
+/* ================= ตารางเรียนแบบระบบทะเบียน · รายละเอียดรายวิชา · อาจารย์ที่ปรึกษา · เมนูนักศึกษาแถบซ้าย ================= */
+/* ดัชนีรายวิชาทั้งหมดในข้อมูลเว็บ: รหัส → ชื่อ ประเภทหน่วยกิต หมวด (ge = ศึกษาทั่วไป, core = แกนคณะ, prog = เฉพาะสาขา) คณะ และสาขาเจ้าของวิชา */
+let acCXc;const acCX=()=>acCXc||(acCXc=(()=>{const X={},add=(c,o)=>{if(!c||!c[0]||c[0]=='–')return;const x=X[c[0]]||(X[c[0]]={code:c[0],name:c[1],t:c[2]||'',kind:o.kind,f:o.f,progs:[]});if(o.p&&!x.progs.includes(o.p))x.progs.push(o.p)};
+ ['th','en'].forEach(l=>Object.values(D.ge[l]||{}).flat().forEach(c=>add(c,{kind:'ge'})));
+ F.forEach(f=>{Object.values(f.core||{}).flat().forEach(c=>add(c,{kind:'core',f}));f.programs.forEach(p=>Object.values(p.courses||{}).flat().forEach(c=>add(c,{kind:'prog',f,p:p.name})))});return X})());
+const TY={'':'บรรยาย','2':'บรรยาย','L':'บรรยายและปฏิบัติการ','4':'บรรยายและปฏิบัติการ','S':'สตูดิโอ','D':'สตูดิโอ/โครงงาน','P':'ปฏิบัติการ','1':'ปฏิบัติการ','C':'ฝึกปฏิบัติ (คลินิก/ภาคสนาม)','6':'ฝึกงาน/สหกิจศึกษา'};
+/* รหัสนักศึกษา: สูตรเดียวกับใบเสร็จรับเงิน (ปีเข้า 2 หลัก + เลข 8 หลักจากอีเมล) */
+const acSid=t=>{const p=S.me.profile;return String((+String(t).split('/')[1]-(+p.year||1)+1)%100).padStart(2,'0')+String(acH(S.me.email+'|sid')).padStart(8,'0').slice(-8)};
+const acRmS=s=>{const m=/[A-Z]{2,4}-\d{3}/.exec(s||'');return m?m[0]:String(s||'')};
+const KP=[['#fde3ee','#c9507a'],['#e2eafc','#3f6fd1'],['#e2f4e8','#2c8a55'],['#fff0d6','#c98a12'],['#eee5fa','#7e4bb8'],['#dcf2f5','#1f8fa3'],['#fbe4dc','#c4572e'],['#ebe9ef','#65636e']];
+/* ตาราง วัน x เวลา: L = รายวิชา {code,name,sec,cr,slot,rm} · t = ภาคเรียน (ว่าง = ร่างการลงทะเบียนที่ยังไม่ยืนยัน)
+   ช่องรายวิชาแสดง รหัสวิชา-กลุ่ม และ (หน่วยกิต) กลุ่ม, ห้องเรียน · แตะรหัสวิชาเพื่อเปิดรายละเอียด · ช่วงเวลาขยายตามวิชาจริง (อย่างน้อย 8:00-16:59) */
+function ttGrid(L,t){const ms=L.flatMap((r,i)=>acM(r.slot).map(m=>({...m,r,i}))),
+ lo=Math.min(480,...ms.map(m=>Math.floor(m.a/60)*60)),hi=Math.max(1020,...ms.map(m=>Math.ceil(m.b/60)*60)),H=(hi-lo)/60,
+ dy=acSL.map((d,i)=>i).filter(i=>i<5||ms.some(m=>m.d==acSL[i])),
+ hd=`<b class="th dn" style="grid-row:1;grid-column:1">${LANG=='en'?'Day/Time':'วัน/เวลา'}</b>`+[...Array(H)].map((_,k)=>{const h=lo/60+k;return`<b class="th" style="grid-row:1;grid-column:${2+k*2}/span 2">${h}:00-${h}:59</b>`}).join('');
+ return`<div class="tgw"><div class="tg" style="--u:${H*2}">${hd}${dy.map((i,y)=>{const R=y+2;return`<b class="dn" style="grid-row:${R};grid-column:1">${LANG=='en'?acDE[i]:acDT[i]}</b>`+[...Array(H)].map((_,k)=>`<i style="grid-row:${R};grid-column:${2+k*2}/span 2"></i>`).join('')
+  +ms.filter(m=>m.d==acSL[i]).map(m=>{const r=m.r,[b,l]=KP[m.i%KP.length],cl=ms.some(o=>o.r!==r&&o.d==m.d&&o.a<m.b&&m.a<o.b);
+   return`<div class="tgk${cl?' cl':''}" style="grid-row:${R};grid-column:${2+(m.a-lo)/30}/${2+(m.b-lo)/30};--kb:${b};--kl:${l}"><button type="button" class="kc" data-kc="${E(r.code)}" data-ks="${r.sec||1}" data-kt="${E(t||'')}">${E(r.code)}‑${r.sec||1}</button><small>(${r.cr}) ${r.sec||1}, ${E(acRmS(r.rm).replace(/-/g,'‑'))}</small></div>`}).join('')}).join('')}</div></div>`}
+/* หัวตารางเรียน: ข้อมูลนักศึกษาแบบระบบทะเบียน */
+const ttHead=t=>{const M=S.me,p=M.profile,pr=fpP(p.fac,p.prog),rows=[['รหัสนักศึกษา',acSid(t)],['ชื่อ',((p.prefix||'')+(p.firstTh||'')+' '+(p.lastTh||'')).trim()||'–'],['สถานภาพ',M.edu||'กำลังศึกษา'],['คณะ',p.fac||'–'],['หลักสูตร',pr?pr.degree+' · '+p.prog:(p.prog||'–')],['ชั้นปี',p.year?'ปี '+p.year:'–'],['อ. ที่ปรึกษา',advMine()]];
+ return`<dl class="tti">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>`};
+/* รายวิชาที่ลงทะเบียน (กดรหัสวิชาเพื่อดูรายละเอียด) */
+const ttList=(A,t)=>`<h3>รายวิชาที่ลงทะเบียน</h3><div class="tgw"><table class="ttl"><colgroup><col class="a"><col><col class="d"></colgroup><tr><th>รหัสวิชา-กลุ่ม</th><th>ชื่อรายวิชา</th><th class="r">หน่วยกิต</th></tr>${A.map(r=>{r=rgRI(r);return`<tr><td><button type="button" class="kc" data-kc="${E(r.code)}" data-ks="${r.sec||1}" data-kt="${E(t)}">${E(r.code)}-${r.sec||1}</button></td><td>${E(r.name)}<small>${E(acDy(r.slot||'–'))}</small><small>${E(r.tch)}</small></td><td class="r">${r.cr}</td></tr>`}).join('')}</table></div>`;
+/* หน้าต่างรายละเอียดรายวิชา: ชื่อวิชา สังกัดคณะ/สาขา หมวดวิชา หน่วยกิต วันเวลา อาจารย์ผู้สอน อาคาร/ห้อง */
+function ciOpen(code,sec,term){const M=S.me;if(!M)return;const p=M.profile,pk=S.rg&&S.rg.pick&&S.rg.pick[code];
+ let r=term?M.regs.find(x=>x.term==term&&x.code==code):null;
+ if(!r&&pk)r={code,name:pk.name,cr:pk.cr,sec:pk.sec,slot:acSlot(code,pk.sec),...rgIn(code,pk.name,pk.t,pk.sec)};
+ if(!r)return;r=rgRI(r);
+ const x=acCX()[code]||{},X=code.split(' ')[0],fx=x.f||(Object.values(acCX()).find(y=>y.f&&y.code.split(' ')[0]==X)||{}).f,ty=x.t||'',cp=/^(\d+)\((\d+)-(\d+)-(\d+)\)$/.exec(D.cr[ty]||''),ok=cp&&+cp[1]==r.cr,
+  pr=fpP(p.fac,p.prog),fa=fpF(p.fac),own=!!pr&&Object.values(pr.courses).flat().some(c=>c[0]==code),fco=!own&&!!pr&&!pr.intl&&!!fa&&Object.values(fa.core).flat().some(c=>c[0]==code),
+  pg=x.progs||[],ms=acM(r.slot),hr=ms.reduce((s,m)=>s+m.b-m.a,0)/60,mt=term&&S.mt&&S.mt[term]&&S.mt[term].ok?(S.mt[term].mates[code]||[]).length:null,
+  rows=[['รหัสวิชา',E(code)],
+   ['สังกัด',E(x.kind=='ge'?'สำนักวิชาศึกษาทั่วไป':fx?fx.th:'–'),x.kind=='ge'?'วิชาเรียนรวมทุกคณะ':x.kind=='core'?'วิชาแกนของคณะ (ทุกสาขา)':pg.length?(pg.length<3?pg.map(y=>'สาขา'+y).join(' / '):'สาขา'+pg[0]+' และอีก '+(pg.length-1)+' สาขา'):''],
+   ['หมวดวิชา',x.kind=='ge'?'หมวดวิชาศึกษาทั่วไป':own?'วิชาเฉพาะสาขา (วิชาหลัก)':fco?'วิชาแกนของคณะ (วิชาหลัก)':'วิชาเลือกเสรี'],
+   ['หน่วยกิต',E(r.cr+(ok?` (${cp[2]}-${cp[3]}-${cp[4]})`:'')),ok?`บรรยาย ${cp[2]} · ปฏิบัติ ${cp[3]} · ศึกษาด้วยตนเอง ${cp[4]} ชม./สัปดาห์`:''],
+   TY[ty]?['รูปแบบการสอน',E(TY[ty])]:null,
+   ['กลุ่มเรียน',E(r.sec||'–')],
+   ['วันและเวลาเรียน',acDy(r.slot||'–').split(', ').map(E).join('<br>'),ms.length?(ms.length>1?'เรียนสัปดาห์ละ '+ms.length+' ครั้ง':'เรียนสัปดาห์ละ 1 ครั้ง')+' · รวม '+(+hr.toFixed(1))+' ชม./สัปดาห์':''],
+   ['อาจารย์ผู้สอน',E(r.tch||'–')],
+   ['อาคาร/ห้องเรียน',E(r.rm||'–')],
+   ['ภาคเรียน',E(term||(S.rg&&S.rg.term)||'–'),term?'':'ยังไม่ยืนยันการลงทะเบียน'],
+   mt==null?null:['เพื่อนร่วมกลุ่ม',mt+' คน']].filter(Boolean);
+ let d=document.getElementById('kdl');
+ if(!d){document.body.insertAdjacentHTML('beforeend','<dialog id="kdl" class="kdl" aria-labelledby="kdlh"></dialog>');d=document.getElementById('kdl');d.onclick=e=>{if(e.target==d)d.close()}}
+ d.innerHTML=`<div><div class="mh" style="margin:0"><h3 id="kdlh">${E(code)}-${E(r.sec||1)}</h3><button type="button" class="btn s g" data-kx>ปิด</button></div><p class="kdn">${E(r.name)}</p><dl class="kdd">${rows.map(([k,v,s])=>`<div><dt>${k}</dt><dd>${v}${s?`<small>${E(s)}</small>`:''}</dd></div>`).join('')}</dl></div>`;
+ if(!d.open)d.showModal()}
+
+/* ===== อาจารย์ที่ปรึกษา =====
+   - อาจารย์ที่ปรึกษาของแต่ละสาขา = อาจารย์ที่สอนวิชาของสาขา/คณะนั้น (ชื่อสร้างคงที่ด้วย acTch ชุดเดียวกับอาจารย์ผู้สอน ไม่นับวิชา GEN)
+   - จัดนักศึกษาทั้งคณะตามลำดับการสมัคร (ลำดับแถวในชีท "นักศึกษา" จากคำสั่ง adv) คนถัดไปได้อาจารย์ในสาขาของตนที่ดูแลน้อยที่สุดตอนนั้น
+     จำนวนนักศึกษาของแต่ละท่านจึงใกล้เคียงกัน และคนที่สมัครก่อนไม่ถูกเปลี่ยนที่ปรึกษาเมื่อมีคนสมัครเพิ่ม
+   - ถ้า Apps Script ยังไม่มีคำสั่ง adv จะเลือกที่ปรึกษาชั่วคราวจากอีเมล (กระจายใกล้เคียงกันแต่ไม่แสดงรายชื่อในความดูแล) */
+const AVC={};
+const advPool=(f,p)=>{const k=f.id+'|'+p.name;if(AVC[k])return AVC[k];const s={};
+ [...(p.intl?[]:Object.values(f.core||{}).flat()),...Object.values(p.courses||{}).flat()].forEach(c=>{if(!c[0]||c[0]=='–'||c[0].startsWith('GEN'))return;[1,2,3].forEach(n=>{const t=acTch(c[0],p.name,n,p.intl,c[1]);if(!(t in s))s[t]=acH(t+'|adv|'+f.id)})});
+ return AVC[k]=Object.keys(s).sort((a,b)=>s[a]-s[b]||(a<b?-1:1))};
+function advGet(){const k=[S.me.email,S.me.profile.fac,S.me.profile.prog].join('|');
+ if(!S.av||S.av.k!==k){S.av={k,ld:1};api('adv').then(r=>{if(!S.av||S.av.k!==k)return;S.av=Object.assign({},r,{k});const h=location.hash;if(h=='#/me/adv'||(h=='#/me/reg'&&!S.re))V.me(h.split('/')[2])})}
+ return S.av}
+function advCalc(){const p=S.me.profile,f=fpF(p.fac);if(!f)return null;const A={},R=S.av&&S.av.ok&&Array.isArray(S.av.list)?S.av.list:null;let my='';
+ f.programs.forEach(pr=>advPool(f,pr).forEach(t=>{const a=A[t]||(A[t]={name:t,progs:[],list:[]});if(!a.progs.includes(pr.name))a.progs.push(pr.name)}));
+ (R||[]).forEach(u=>{const pr=f.programs.find(x=>x.name==u.prog),P=pr?advPool(f,pr):[];if(!P.length)return;const t=P.reduce((b,x)=>A[x].list.length<A[b].list.length?x:b);A[t].list.push(u);if(u.me)my=t});
+ if(!my){const pr=fpP(p.fac,p.prog),P=pr?advPool(f,pr):[];if(P.length)my=P[acH(S.me.email+'|adv')%P.length]}
+ return{f,A,my,R}}
+const advMine=()=>{if(!fpP(S.me.profile.fac,S.me.profile.prog))return'–';const a=advGet();if(a.ld)return'กำลังโหลด...';const C=advCalc();return C&&C.my||'–'};
+function advView(){const p=S.me.profile;if(!fpP(p.fac,p.prog))return`<div class="note">เลือกคณะและสาขาในหน้าประวัติก่อน เพื่อดูอาจารย์ที่ปรึกษา <a href="#/me/profile">ไปที่หน้าประวัติ</a></div>`;
+ const a=advGet();if(a.ld)return'<p class="mut">กำลังโหลดข้อมูลอาจารย์ที่ปรึกษา...</p>';
+ const C=advCalc(),f=C.f,sel=S.avp===''||f.programs.some(x=>x.name==S.avp)?S.avp:p.prog,
+  L=Object.values(C.A).filter(x=>!sel||x.progs.includes(sel)).map(x=>({...x,sh:sel?x.list.filter(u=>u.prog==sel):x.list})).sort((x,y)=>(y.name==C.my)-(x.name==C.my)||y.sh.length-x.sh.length||x.name.localeCompare(y.name,'th')),
+  N=(C.R||[]).filter(u=>!sel||u.prog==sel).length,n=C.A[C.my]?C.A[C.my].list.length:0,
+  stu=u=>`<li${u.me?' class="me"':''}>${E(u.name)}${sel?'':` <small>· ${E(u.prog)}</small>`}${u.year?` <small>· ปี ${E(u.year)}</small>`:''}${u.me?' '+acTg('คุณ'):''}${u.edu&&u.edu!='กำลังศึกษา'?' '+acTg(E(u.edu)):''}</li>`;
+ return`<h3 style="margin-top:0">อาจารย์ที่ปรึกษาของฉัน</h3><div class="card glass avm"><div class="av">${ic('user')}</div><div><b>${E(C.my||'–')}</b><small>อาจารย์ประจำ${E(f.th)}</small>${C.R?`<small>นักศึกษาในความดูแล ${n} คน</small>`:''}</div></div>
+ ${a.ok?'':`<div class="note" style="margin-top:12px">${a.msg=='ไม่รู้จักคำสั่ง'?'ฐานข้อมูล (Apps Script) ยังเป็นเวอร์ชันเก่า จึงยังแสดงรายชื่อนักศึกษาในความดูแลไม่ได้ (ที่ปรึกษาด้านบนเป็นการจัดชั่วคราว) กรุณาวางโค้ดใหม่ แล้ว Deploy &gt; จัดการการทำให้ใช้งานได้ &gt; แก้ไข &gt; เวอร์ชันใหม่':'โหลดรายชื่อไม่ได้: '+E(a.msg)} <button type="button" class="btn s g" data-avr>ลองใหม่</button></div>`}
+ <h3>อาจารย์ที่ปรึกษาใน${E(f.th)}</h3><p class="mut">อาจารย์ที่สอนในแต่ละสาขาเป็นที่ปรึกษาของนักศึกษาสาขานั้น ระบบจัดตามลำดับการสมัคร ให้ท่านที่ดูแลน้อยที่สุดรับคนถัดไป จำนวนนักศึกษาของแต่ละท่านจึงใกล้เคียงกัน</p>
+ <label>สาขาวิชา<select data-avp><option value=""${sel?'':' selected'}>ทุกสาขาใน${E(f.th)}</option>${f.programs.map(x=>`<option value="${E(x.name)}"${x.name==sel?' selected':''}>${E(x.name)}</option>`).join('')}</select></label>
+ ${C.R?`<dl class="kv"><div class="glass"><dt>นักศึกษา</dt><dd>${N} คน</dd></div><div class="glass"><dt>อาจารย์ที่ปรึกษา</dt><dd>${L.length} ท่าน</dd></div><div class="glass"><dt>เฉลี่ยต่อท่าน</dt><dd>${L.length?(N/L.length).toFixed(1):'–'} คน</dd></div></dl>`:''}
+ <div class="list">${L.map(x=>`<details class="card glass"${x.name==C.my?' open':''}><summary><b>${E(x.name)}</b>${x.name==C.my?' '+acTg('ที่ปรึกษาของคุณ'):''}<small style="display:block">${C.R?`นักศึกษา ${x.sh.length} คน · `:''}${x.progs.length<3?x.progs.map(y=>'สาขา'+E(y)).join(', '):`ที่ปรึกษา ${x.progs.length} สาขา`}</small></summary>${C.R?(x.sh.length?`<ol class="avl">${x.sh.map(stu).join('')}</ol>`:'<p class="mut">ยังไม่มีนักศึกษาในความดูแล</p>'):'<p class="mut">รอฐานข้อมูลเวอร์ชันใหม่</p>'}</details>`).join('')}</div>`}
+
+/* ===== เมนูนักศึกษาแถบซ้าย (แสดงบนมือถือ/แท็บเล็ต ≤860px แบบระบบทะเบียน ส่วนจอคอมยังใช้แถบชิปเดิม) ===== */
+const SBG=[['profile','gallery'],['reg','grade','fee'],['adv'],['cal','diary']];
+const sbNav=t=>{const L=Object.fromEntries(TABS.map(x=>[x[0],x[1]])),lb=k=>k=='reg'&&S.me.regs.length&&!S.re?'ตารางเรียนนักศึกษา':L[k],rest=TABS.map(x=>x[0]).filter(k=>!SBG.flat().includes(k));
+ return`<nav class="sbm" aria-label="เมนูนักศึกษา"><div class="sbh"><svg viewBox="0 0 946 1100" aria-hidden="true"><use href="#logo"/></svg><b>บริการการศึกษา</b><small>SBU Registrar</small></div><a class="x" href="#/" data-out>ออกจากระบบ</a>${[...SBG,rest].map(g=>g.filter(k=>L[k])).filter(g=>g.length).map(g=>'<i class="gp"></i>'+g.map(k=>`<a${k==t?' class="on" aria-current="page"':''} href="#/me/${k}">${lb(k)}</a>`).join('')).join('')}</nav>`};
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-kc],[data-kx],[data-avr]');if(!t)return;const a=t.dataset;
+ if(a.kc)return ciOpen(a.kc,+a.ks||1,a.kt||'');
+ if('kx' in a)return document.getElementById('kdl')?.close();
+ if('avr' in a){S.av=0;V.me('adv')}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-avp]')){S.avp=e.target.value;V.me('adv')}});
+if(LANG=='en')Object.assign(EN,{'อาจารย์ที่ปรึกษา':'Advisor','บริการการศึกษา':'Academic Services','ตารางเรียนนักศึกษา':'Class timetable','ค่าเทอม/สถานะ':'Fees / status','ตารางเรียนของรายวิชาที่ลงทะเบียนไว้แล้ว':'Timetable of registered courses','รหัสนักศึกษา':'Student ID','ชื่อ':'Name','สถานภาพ':'Status','หลักสูตร':'Program','อ. ที่ปรึกษา':'Advisor','รายวิชาที่ลงทะเบียน':'Registered courses','รหัสวิชา-กลุ่ม':'Code-Sec.','ชื่อรายวิชา':'Course title','รหัสวิชา':'Course code','สังกัด':'Offered by','หมวดวิชา':'Category','กลุ่มเรียน':'Section','รูปแบบการสอน':'Teaching format','วันและเวลาเรียน':'Class times','อาจารย์ผู้สอน':'Instructor','อาคาร/ห้องเรียน':'Building / room','เพื่อนร่วมกลุ่ม':'Classmates','หมวดวิชาศึกษาทั่วไป':'General Education','วิชาเฉพาะสาขา (วิชาหลัก)':'Major course','วิชาแกนของคณะ (วิชาหลัก)':'Faculty core course','วิชาเลือกเสรี':'Free elective','สำนักวิชาศึกษาทั่วไป':'School of General Education','วิชาเรียนรวมทุกคณะ':'Shared by all faculties','วิชาแกนของคณะ (ทุกสาขา)':'Faculty core (all majors)','ยังไม่ยืนยันการลงทะเบียน':'Not yet confirmed','เรียนสัปดาห์ละ 2 ครั้ง':'Meets twice a week','บรรยาย':'Lecture','บรรยายและปฏิบัติการ':'Lecture and lab','สตูดิโอ':'Studio','สตูดิโอ/โครงงาน':'Studio / project','ปฏิบัติการ':'Lab','ฝึกปฏิบัติ (คลินิก/ภาคสนาม)':'Practicum (clinic / field)','ฝึกงาน/สหกิจศึกษา':'Internship / co-op','อาจารย์ที่ปรึกษาของฉัน':'My advisor','ที่ปรึกษาของคุณ':'Your advisor','คุณ':'You','ลองใหม่':'Try again','ยังไม่มีนักศึกษาในความดูแล':'No advisees yet','กำลังโหลด...':'Loading...','กำลังโหลดข้อมูลอาจารย์ที่ปรึกษา...':'Loading advisor data...','เฉลี่ยต่อท่าน':'Average per advisor','วัน/เวลา':'Day/Time','* ข้อมูลที่ปรากฏในตารางเรียนประกอบด้วย รหัสวิชา-กลุ่ม (จำนวนหน่วยกิต) กลุ่ม, ห้องเรียน ตามลำดับ · แตะรหัสวิชาเพื่อดูรายละเอียด':'* Each class shows code-section, (credits) section, room · tap a course code for details'});
 function calView(){const C=[...S.me.cal].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),td=acDay(),[y,m]=(S.cm||(S.cm=td.slice(0,7))).split('-').map(Number),f=new Date(y,m-1,1),iso=d=>new Intl.DateTimeFormat('en-CA').format(d),mv=k=>iso(new Date(y,m-1+k,1)).slice(0,7),n=C.filter(x=>x.party&&x.done).length,lv=1+(n/3|0),e=S.ce&&C.find(x=>x.id==S.ce)||{},kd=e.id?acKd(e):'a',dd=x=>Math.round((new Date(x.date+'T00:00:00')-new Date(td+'T00:00:00'))/864e5),rm=C.filter(x=>dd(x)>=0&&dd(x)<=7&&(dd(x)==0||acKd(x)=='i'));
  setTimeout(()=>{const d=$('#cdl');if(!d||!S.cs||d.open)return;d.showModal();d.onclose=()=>{S.cs=S.ce=0};d.onclick=v=>{if(v.target==d)d.close()}});
  return`<div class="note"><b>ตี้เลเวล ${lv} · ${acLv[Math.min(lv-1,acLv.length-1)]}</b><div class="prog"><i style="width:${n%3*100/3}%"></i></div><small>ไปตี้แล้ว ${n} ครั้ง · อีก ${3-n%3} ตี้ขึ้นเลเวลถัดไป</small></div>${rm.length?`<div class="note" style="margin-top:12px"><b>แจ้งเตือน</b>${rm.map(x=>`<div>${dd(x)?`<span>อีก ${dd(x)} วัน</span>`:'<span>วันนี้</span>'} · ${E(acTt(x))}</div>`).join('')}</div>`:''}
@@ -1122,7 +1282,7 @@ H.gal=async f=>{const er=f.querySelector('.err'),b=f.querySelector('button'),fil
  b.disabled=true;er.textContent='กำลังอัปโหลด...';let data;try{data=await shrink(file,1400)}catch{b.disabled=false;return er.textContent='อ่านไฟล์ไม่สำเร็จ'}
  const r=await api('gAdd',{data});b.disabled=false;if(!r.ok)return er.textContent=r.msg;S.me.gallery.unshift(r.item);toast('เพิ่มผลงานเรียบร้อย');V.me('gallery')};
 H.reg=async f=>{const g=S.rg,er=$('#rgE'),b=f.querySelector('.btn'),cs=Object.keys(g.pick).map(c=>({code:c,name:g.pick[c].name,cr:g.pick[c].cr,sec:g.pick[c].sec,slot:acSlot(c,g.pick[c].sec),...rgIn(c,g.pick[c].name,g.pick[c].t,g.pick[c].sec)}));
- if(!cs.length)return er.textContent='เลือกอย่างน้อย 1 รายวิชา';if(new Set(cs.map(c=>c.slot)).size<cs.length)return er.textContent='มีวิชาที่เวลาเรียนชนกัน';const ed=S.me.edu||'กำลังศึกษา',tot=cs.reduce((n,c)=>n+c.cr,0),miss=rgR().filter(c=>!g.pick[c.code]);if(ed!='กำลังศึกษา')return er.textContent='สถานะการศึกษา: '+ed+' ไม่สามารถลงทะเบียนเรียนได้';if(tot>RG_MAX)return er.textContent=`ลงทะเบียนได้ไม่เกิน ${RG_MAX} หน่วยกิต (ตอนนี้ ${tot})`;if(miss.length)return er.textContent='ต้องลงทะเบียนวิชาหลักให้ครบ: '+miss.map(c=>c.code).join(', ');
+ if(!cs.length)return er.textContent='เลือกอย่างน้อย 1 รายวิชา';if(cs.some((c,i)=>cs.some((d,j)=>j>i&&acOv(c.slot,d.slot))))return er.textContent='มีวิชาที่เวลาเรียนชนกัน';const ed=S.me.edu||'กำลังศึกษา',tot=cs.reduce((n,c)=>n+c.cr,0),miss=rgR().filter(c=>!g.pick[c.code]);if(ed!='กำลังศึกษา')return er.textContent='สถานะการศึกษา: '+ed+' ไม่สามารถลงทะเบียนเรียนได้';if(tot>RG_MAX)return er.textContent=`ลงทะเบียนได้ไม่เกิน ${RG_MAX} หน่วยกิต (ตอนนี้ ${tot})`;if(miss.length)return er.textContent='ต้องลงทะเบียนวิชาหลักให้ครบ: '+miss.map(c=>c.code).join(', ');
  if(S.me.regs.some(r=>r.term==g.term)&&rgEd(g.term)>=RG_ED)return er.textContent='ใช้สิทธิ์แก้ไขการลงทะเบียนครบ '+RG_ED+' ครั้งแล้ว ระบบล็อกการแก้ไข';b.disabled=true;er.textContent='';const r=await api('regSave',{term:g.term,courses:cs});b.disabled=false;if(!r.ok)return er.textContent=r.msg;S.me.regs=r.regs||[];S.re=S.mt=0;S.tt=g.term;toast('บันทึกการลงทะเบียนเรียบร้อย');V.me('reg')};
 H.cal=async f=>{const er=f.querySelector('.err'),b=f.querySelector('button'),d=Object.fromEntries(new FormData(f));b.disabled=true;er.textContent='';const r=await api('calSave',{id:S.ce||undefined,date:d.date,time:d.time||'',title:(d.kind=='i'?'★ ':'')+d.title.trim(),party:d.kind=='p'});b.disabled=false;if(!r.ok)return er.textContent=r.msg;const L=S.me.cal,i=L.findIndex(x=>x.id==r.item.id);i<0?L.push(r.item):L[i]=r.item;S.ce=0;S.cs=0;S.cm=d.date.slice(0,7);toast('บันทึกนัดหมายเรียบร้อย');V.me('cal')};
 H.dia=async f=>{const er=f.querySelector('.err'),b=f.querySelector('button'),d=Object.fromEntries(new FormData(f));b.disabled=true;er.textContent='';const r=await api('dSave',{id:S.de||undefined,date:d.date,text:d.text.trim()});b.disabled=false;if(!r.ok)return er.textContent=r.msg;const L=S.me.diary,i=L.findIndex(x=>x.id==r.item.id);i<0?L.push(r.item):L[i]=r.item;delete S.dr[S.de||'new'];S.dp=r.item.id;S.de=0;toast('บันทึกไดอารี่เรียบร้อย');V.me('diary')};
