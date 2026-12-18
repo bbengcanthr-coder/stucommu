@@ -883,6 +883,42 @@ html{font-size:14px}body{font-size:14px}input,select,textarea{font-size:16px}
  .tti{padding:4px 14px}
 }
 @media(max-width:640px){.tti dt,.tti dd{font-size:.86rem}.kdd>div{grid-template-columns:6.2rem minmax(0,1fr)}.ttl{font-size:.82rem}.ttl col.a{width:6.8rem}.ttl col.d{width:3.8rem}}
+/* ===== รอบ 3: กระจกเบลอ (glass) สำหรับกรอบ ตัวเลือก และเมนูในหน้านักศึกษา · ช่องวิชาสีเดียว · มือถือย่อตารางให้พอดีจอ ===== */
+.sbx select,.tti,.tgw,.avh,.avd>div,.avc>div,.ttl{-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6)}
+.sbx select{background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.34));border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 26px -18px rgba(101,99,110,.55),inset 0 1px 0 rgba(255,255,255,.9)}
+.sbx select:focus{background:rgba(255,255,255,.85)}
+.tti{background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.3));border:1px solid rgba(255,255,255,.8);box-shadow:0 14px 34px -22px rgba(101,99,110,.6),inset 0 1px 0 rgba(255,255,255,.9)}
+.tgw{background:linear-gradient(145deg,rgba(255,255,255,.6),rgba(255,255,255,.3));border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 38px -24px rgba(101,99,110,.65),inset 0 1px 0 rgba(255,255,255,.9)}
+.tg>b.th,.ttl th{background:rgba(79,77,86,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tg>b.dn{background:rgba(246,244,248,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:rgba(101,99,110,.14)}
+.tg>b.th.dn{background:rgba(79,77,86,.86)}
+.tg>i{border-color:rgba(101,99,110,.12)}
+.tgk{background:linear-gradient(150deg,rgba(255,255,255,.88),rgba(249,226,236,.72));border:1px solid rgba(184,68,109,.35);border-left:3px solid var(--rose);box-shadow:0 6px 16px -10px rgba(157,53,88,.55),inset 0 1px 0 #fff}
+.ttl{background:rgba(255,255,255,.4)}
+.avh{background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(253,233,241,.45));border:1px solid rgba(255,255,255,.85)}
+.avd>div,.avc>div{background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.32));border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.kdl{background:linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.68));-webkit-backdrop-filter:blur(30px) saturate(1.7);backdrop-filter:blur(30px) saturate(1.7);border:1px solid rgba(255,255,255,.85)}
+.kdl::backdrop{background:rgba(43,42,49,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media(max-width:860px){
+ .sbm{background:linear-gradient(170deg,rgba(84,81,92,.74),rgba(56,54,63,.8));-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);border:1px solid rgba(255,255,255,.16)}
+ .sbm a{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+ .sbm a.on{background:linear-gradient(180deg,rgba(214,92,140,.9),rgba(157,53,88,.85));border-color:rgba(255,255,255,.28)}
+}
+@media(max-width:640px){
+ .sbt{background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.34));-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border:1px solid rgba(255,255,255,.85);color:var(--ink);box-shadow:0 12px 28px -18px rgba(101,99,110,.7),inset 0 1px 0 #fff}
+ .sbt .sbb{background:linear-gradient(145deg,#d0588a,#9d3558)}.sbt .sbb i{background:#fff}
+ .sbl small{color:var(--gr)}.sbt::after{border-color:var(--rose)}
+ .sbo{background:rgba(28,26,34,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+ /* ตารางเรียน: ย่อให้เห็นครบทั้งสัปดาห์ในจอเดียว (แคปหน้าจอได้ทั้งตาราง) */
+ .tgw{overflow:visible}
+ .tg{min-width:0;grid-template-columns:2.7rem repeat(var(--u),minmax(0,1fr));grid-auto-rows:minmax(3.1rem,auto);font-size:clamp(7px,2.05vw,9.5px)}
+ .tg>b{padding:4px 1px;font-weight:500}
+ .tg>b.th{font-size:1em;line-height:1.2;padding:5px 0;border-left-color:rgba(255,255,255,.12)}
+ .tg>b.dn{position:static;font-size:1.05em}
+ .tgk{margin:2px 1px;padding:3px 1px;border-radius:5px;border-left-width:2px;gap:0;line-height:1.2}
+ .tgk .kc{font-size:1.02em;overflow-wrap:anywhere;text-underline-offset:1px}
+ .tgk small{font-size:.92em;line-height:1.2}
+}
 </style>
 </head>
 <body>
@@ -1201,7 +1237,6 @@ const TY={'':'บรรยาย','2':'บรรยาย','L':'บรรยา�
 /* รหัสนักศึกษา: สูตรเดียวกับใบเสร็จรับเงิน (ปีเข้า 2 หลัก + เลข 8 หลักจากอีเมล) */
 const acSid=t=>{const p=S.me.profile;return String((+String(t).split('/')[1]-(+p.year||1)+1)%100).padStart(2,'0')+String(acH(S.me.email+'|sid')).padStart(8,'0').slice(-8)};
 const acRmS=s=>{const m=/[A-Z]{2,4}-\d{3}/.exec(s||'');return m?m[0]:String(s||'')};
-const KP=[['#fde3ee','#c9507a'],['#e2eafc','#3f6fd1'],['#e2f4e8','#2c8a55'],['#fff0d6','#c98a12'],['#eee5fa','#7e4bb8'],['#dcf2f5','#1f8fa3'],['#fbe4dc','#c4572e'],['#ebe9ef','#65636e']];
 /* ตาราง วัน x เวลา: L = รายวิชา {code,name,sec,cr,slot,rm} · t = ภาคเรียน (ว่าง = ร่างการลงทะเบียนที่ยังไม่ยืนยัน)
    ช่องรายวิชาแสดง รหัสวิชา-กลุ่ม และ (หน่วยกิต) กลุ่ม, ห้องเรียน · แตะรหัสวิชาเพื่อเปิดรายละเอียด · ช่วงเวลาขยายตามวิชาจริง (อย่างน้อย 8:00-16:59) */
 function ttGrid(L,t){const ms=L.flatMap((r,i)=>acM(r.slot).map(m=>({...m,r,i}))),
@@ -1209,8 +1244,8 @@ function ttGrid(L,t){const ms=L.flatMap((r,i)=>acM(r.slot).map(m=>({...m,r,i})))
  dy=acSL.map((d,i)=>i).filter(i=>i<5||ms.some(m=>m.d==acSL[i])),
  hd=`<b class="th dn" style="grid-row:1;grid-column:1">${LANG=='en'?'Day/Time':'วัน/เวลา'}</b>`+[...Array(H)].map((_,k)=>{const h=lo/60+k;return`<b class="th" style="grid-row:1;grid-column:${2+k*2}/span 2">${h}:00-${h}:59</b>`}).join('');
  return`<div class="tgw"><div class="tg" style="--u:${H*2}">${hd}${dy.map((i,y)=>{const R=y+2;return`<b class="dn" style="grid-row:${R};grid-column:1">${LANG=='en'?acDE[i]:acDT[i]}</b>`+[...Array(H)].map((_,k)=>`<i style="grid-row:${R};grid-column:${2+k*2}/span 2"></i>`).join('')
-  +ms.filter(m=>m.d==acSL[i]).map(m=>{const r=m.r,[b,l]=KP[m.i%KP.length],cl=ms.some(o=>o.r!==r&&o.d==m.d&&o.a<m.b&&m.a<o.b);
-   return`<div class="tgk${cl?' cl':''}" style="grid-row:${R};grid-column:${2+(m.a-lo)/30}/${2+(m.b-lo)/30};--kb:${b};--kl:${l}"><button type="button" class="kc" data-kc="${E(r.code)}" data-ks="${r.sec||1}" data-kt="${E(t||'')}">${E(r.code)}‑${r.sec||1}</button><small>(${r.cr}) ${r.sec||1}, ${E(acRmS(r.rm).replace(/-/g,'‑'))}</small></div>`}).join('')}).join('')}</div></div>`}
+  +ms.filter(m=>m.d==acSL[i]).map(m=>{const r=m.r,cl=ms.some(o=>o.r!==r&&o.d==m.d&&o.a<m.b&&m.a<o.b);
+   return`<div class="tgk${cl?' cl':''}" style="grid-row:${R};grid-column:${2+(m.a-lo)/30}/${2+(m.b-lo)/30}"><button type="button" class="kc" data-kc="${E(r.code)}" data-ks="${r.sec||1}" data-kt="${E(t||'')}">${E(r.code)}‑${r.sec||1}</button><small>(${r.cr}) ${r.sec||1}, ${E(acRmS(r.rm).replace(/-/g,'‑'))}</small></div>`}).join('')}).join('')}</div></div>`}
 /* หัวตารางเรียน: ข้อมูลนักศึกษาแบบระบบทะเบียน */
 const ttHead=t=>{const M=S.me,p=M.profile,pr=fpP(p.fac,p.prog),rows=[['รหัสนักศึกษา',acSid(t)],['ชื่อ',((p.prefix||'')+(p.firstTh||'')+' '+(p.lastTh||'')).trim()||'–'],['สถานภาพ',M.edu||'กำลังศึกษา'],['คณะ',p.fac||'–'],['หลักสูตร',pr?pr.degree+' · '+p.prog:(p.prog||'–')],['ชั้นปี',p.year?'ปี '+p.year:'–'],['อ. ที่ปรึกษา',advMine()]];
  return`<dl class="tti">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>`};
