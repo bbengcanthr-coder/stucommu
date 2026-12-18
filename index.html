@@ -818,17 +818,31 @@ html{font-size:14px}body{font-size:14px}input,select,textarea{font-size:16px}
 .kdd>div{display:grid;grid-template-columns:7.6rem minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid rgba(101,99,110,.15)}
 .kdd dt{color:var(--gr);font-size:.86rem}.kdd dd{margin:0;font-weight:500;overflow-wrap:anywhere}.kdd dd small{display:block;margin-top:2px;font-weight:400;font-size:.8rem;color:var(--gr)}
 /* อาจารย์ที่ปรึกษา */
-.avm{display:flex;gap:14px;align-items:center}.avm small{display:block}
-.avl{margin:10px 0 2px;padding-left:1.5em;display:grid;gap:5px}.avl li.me{font-weight:600;color:var(--rose2)}.avl small{color:var(--gr)}
-/* ===== เมนูนักศึกษาแถบซ้าย (มือถือ/แท็บเล็ต) แบบระบบทะเบียน · จอคอมยังใช้แถบชิปเดิม ===== */
-.sbm{display:none}
+.avh{display:flex;gap:16px;align-items:center;padding:18px;border-radius:var(--r);background:linear-gradient(135deg,#fff,#fde9f1);border:1px solid #f3d3e0;box-shadow:0 14px 30px -22px #b8386c99}
+.avh>div{min-width:0}.avh small{display:block;color:var(--gr);font-size:.82rem;line-height:1.4}.avh b{display:block;font-size:1.2rem;font-weight:600;line-height:1.35;margin:2px 0;color:var(--ink)}
+.avi{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d0588a,#9d3558);color:#fff;font-size:1.9rem;font-weight:600;box-shadow:0 10px 22px -12px #9d3558}
+.avt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.avp{line-height:1.75;margin:0}
+.avd{margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:10px}
+.avd>div{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid rgba(101,99,110,.14)}
+.avd dt{font-size:.78rem;color:var(--gr)}.avd dd{margin:2px 0 0;font-weight:500;line-height:1.5}
+.avc{display:grid;gap:8px}
+.avc>div{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid rgba(101,99,110,.14)}
+.avc>div>div{flex:1;min-width:0}.avc b{display:block;font-weight:500;line-height:1.4}.avc small{display:block;color:var(--gr);font-size:.8rem}
+.cd2{flex:none;min-width:5.6rem;padding:4px 8px;border-radius:8px;background:var(--blush);color:var(--rose2);font-weight:600;font-size:.82rem;text-align:center}
+/* ===== เมนูนักศึกษาแบบระบบทะเบียน: จอคอมใช้แถบชิปเดิม ===== */
+.sbm,.sbt,.sbo{display:none}
+.sbu{display:flex;gap:9px;align-items:center;padding:8px 4px 10px;margin-bottom:2px;border-bottom:1px solid #ffffff26;color:#fff;line-height:1.3}
+.sbp{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#ffffff26}.sbp img{width:100%;height:100%;object-fit:cover}.sbp .i{color:#fff}
+.sbu>span:last-child{min-width:0}.sbu b{display:block;font-size:.86rem;font-weight:600}.sbu small{display:block;font-size:.68rem;color:#ffffffb3;overflow-wrap:anywhere}
+.sbu em{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:99px;font-style:normal;font-size:.64rem;background:#ffffff26}.sbu em.ok{background:#e3f3e8;color:#2c7a4b}
 @media(max-width:860px){
- .sbx{display:grid;grid-template-columns:clamp(100px,28vw,168px) minmax(0,1fr);gap:10px;align-items:start}
+ .me:has(+.sbx){display:none}
  .sbc{min-width:0}
  .sbc>.chips.mc{display:none}
- .sbm{display:flex;flex-direction:column;gap:3px;position:sticky;top:calc(env(safe-area-inset-top) + 74px);max-height:calc(100svh - env(safe-area-inset-top) - 90px);overflow-y:auto;scrollbar-width:none;padding:10px 6px 12px;border-radius:12px;background:linear-gradient(180deg,#5c5a63,#46444d);box-shadow:0 14px 30px -18px #0009,inset 0 1px 0 #ffffff1f}
+ .sbm{display:flex;flex-direction:column;gap:3px;padding:10px 6px 12px;border-radius:12px;background:linear-gradient(180deg,#5c5a63,#46444d);box-shadow:0 14px 30px -18px #0009,inset 0 1px 0 #ffffff1f;scrollbar-width:none}
  .sbm::-webkit-scrollbar{display:none}
- .sbh{display:grid;justify-items:center;gap:1px;padding:2px 2px 9px;margin-bottom:2px;border-bottom:1px solid #ffffff26;color:#fff;text-align:center;line-height:1.2}
+ .sbh{display:grid;justify-items:center;gap:1px;padding:2px 2px 9px;border-bottom:1px solid #ffffff26;color:#fff;text-align:center;line-height:1.2}
  .sbh svg{width:30px;height:35px;color:#f3c6d7;margin-bottom:3px}
  .sbh b{font-size:.72rem;font-weight:600}.sbh small{font-size:.6rem;color:#ffffffb3}
  .sbm .gp{display:block;height:5px}
@@ -838,15 +852,37 @@ html{font-size:14px}body{font-size:14px}input,select,textarea{font-size:16px}
  .sbm a.on{background:linear-gradient(180deg,#d0588a,#9d3558);border-color:#7d2a47}
  .sbm a.on::before{background:#fff}
  .sbm a:active{transform:scale(.97)}
- /* เนื้อหาข้างเมนู: ลดจำนวนคอลัมน์ให้พอดีพื้นที่ที่เหลือ */
+ .tti{grid-template-columns:1fr;padding:6px 12px}.tti>div{grid-template-columns:5.8rem minmax(0,1fr)}
+ .tg{font-size:.74rem}
  .sbc .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* แท็บเล็ต: เมนูค้างไว้ด้านซ้าย */
+@media(min-width:641px) and (max-width:860px){
+ .sbx{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:start}
+ .sbm{position:sticky;top:calc(env(safe-area-inset-top) + 74px);max-height:calc(100svh - env(safe-area-inset-top) - 90px);overflow-y:auto}
  .sbc .fg{grid-template-columns:1fr}
  .sbc .pf:not(:has(form)) .pk{grid-template-columns:1fr}
  .sbc .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
- .tti{grid-template-columns:1fr;padding:6px 12px}.tti>div{grid-template-columns:5.8rem minmax(0,1fr)}
- .tg{font-size:.74rem}
 }
-@media(max-width:640px){.tti dt,.tti dd{font-size:.8rem}.kdd>div{grid-template-columns:6.2rem minmax(0,1fr)}.ttl{font-size:.8rem}.ttl col.a{width:6.6rem}.ttl col.d{width:3.6rem}}
+/* มือถือ: แถบปุ่มเปิดเมนู + เมนูเลื่อนออกจากซ้าย เนื้อหาเต็มจอ */
+@media(max-width:640px){
+ .pg:has(.sbx){padding-top:84px}
+ .sbt{position:sticky;top:calc(env(safe-area-inset-top) + 62px);z-index:15;display:flex;align-items:center;gap:12px;width:100%;margin:0 0 16px;padding:9px 14px;border:1px solid #2f2d35;border-radius:14px;background:linear-gradient(180deg,#6c6a73,#4b4952);color:#fff;text-align:left;cursor:pointer;box-shadow:0 10px 24px -14px #0009,inset 0 1px 0 #ffffff33}
+ .sbb{flex:none;width:34px;height:34px;border-radius:10px;background:#ffffff1f;display:grid;align-content:center;justify-items:center;gap:4px}.sbb i{display:block;width:16px;height:2px;border-radius:2px;background:#f3c6d7}
+ .sbl{min-width:0;flex:1}.sbl small{display:block;font-size:.7rem;color:#ffffffb3;line-height:1.2}.sbl b{display:block;font-size:.98rem;font-weight:600;line-height:1.3}
+ .sbt::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border:solid #f3c6d7;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+ .sbo{display:block;position:fixed;inset:0;z-index:55;background:#1c1a22a6;opacity:0;pointer-events:none;transition:opacity .25s}
+ .sbm{position:fixed;top:0;bottom:0;left:0;z-index:60;width:min(80vw,300px);gap:5px;padding:calc(env(safe-area-inset-top) + 16px) 12px calc(env(safe-area-inset-bottom) + 20px);border-radius:0 20px 20px 0;overflow-y:auto;transform:translateX(-104%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+ body.sbopen .sbm{transform:none}body.sbopen .sbo{opacity:1;pointer-events:auto}
+ html:has(body.sbopen){overflow:hidden}
+ .sbh{grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:0 10px;text-align:left}.sbh svg{grid-row:span 2;margin:0}.sbh b{font-size:.9rem}.sbh small{font-size:.7rem}
+ .sbm a{min-height:44px;padding:8px 12px;font-size:.95rem;gap:10px;border-radius:9px}
+ .sbm a::before{width:6px;height:6px}
+ .avh{padding:16px 14px;gap:14px}.avi{width:60px;height:60px;font-size:1.6rem}.avh b{font-size:1.08rem}
+ .avd{grid-template-columns:1fr 1fr}.avd>div:last-child:nth-child(odd){grid-column:1/-1}
+ .tti{padding:4px 14px}
+}
+@media(max-width:640px){.tti dt,.tti dd{font-size:.86rem}.kdd>div{grid-template-columns:6.2rem minmax(0,1fr)}.ttl{font-size:.82rem}.ttl col.a{width:6.8rem}.ttl col.d{width:3.8rem}}
 </style>
 </head>
 <body>
@@ -1222,30 +1258,42 @@ function advCalc(){const p=S.me.profile,f=fpF(p.fac);if(!f)return null;const A={
  if(!my){const pr=fpP(p.fac,p.prog),P=pr?advPool(f,pr):[];if(P.length)my=P[acH(S.me.email+'|adv')%P.length]}
  return{f,A,my,R}}
 const advMine=()=>{if(!fpP(S.me.profile.fac,S.me.profile.prog))return'–';const a=advGet();if(a.ld)return'กำลังโหลด...';const C=advCalc();return C&&C.my||'–'};
+/* โปรไฟล์อาจารย์ที่ปรึกษา: นิสัย สไตล์การดูแล เวลาให้คำปรึกษา สร้างคงที่จากชื่ออาจารย์ (คนเดิมได้ข้อความเดิมเสมอ) แก้ข้อความได้ที่ AVT / AVS / AVL */
+const AVT=[['ใจดี เป็นกันเอง','ยิ้มง่าย คุยด้วยแล้วสบายใจ เข้าหาได้ทั้งเรื่องเรียนและเรื่องชีวิต'],['เข้มงวดแต่ยุติธรรม','ตรงต่อเวลามาก ไม่ปล่อยให้ส่งงานช้า แต่ให้คะแนนตรงไปตรงมาและพร้อมอธิบายเหตุผลเสมอ'],['สอนสนุก มุกเยอะ','บรรยากาศในห้องไม่เคยเครียด ชอบยกตัวอย่างใกล้ตัวจนจำเนื้อหาได้ไม่ลืม'],['พูดน้อยแต่ใส่ใจ','ไม่ค่อยพูดเยอะ แต่อ่านงานละเอียดทุกบรรทัด คอมเมนต์ที่ได้กลับมาเอาไปใช้ได้จริง'],['สายวิชาการตัวจริง','ชอบตั้งคำถามให้คิดต่อ และแนะนำหนังสือหรืองานวิจัยให้อ่านเพิ่มอยู่เสมอ'],['อบอุ่นเหมือนผู้ปกครอง','จำชื่อนักศึกษาได้ทุกคน คอยถามไถ่และเตือนให้ดูแลสุขภาพช่วงสอบ'],['ตรงไปตรงมา','บอกจุดที่ต้องแก้ชัดเจนไม่อ้อมค้อม ฟังแล้วอาจสะดุ้งแต่ช่วยให้พัฒนาเร็ว'],['ชอบพาลงมือทำจริง','ชอบพาไปดูงานนอกสถานที่ และชวนทำโปรเจกต์ร่วมกับหน่วยงานภายนอก'],['ใจเย็น ฟังเก่ง','ปรึกษาเรื่องไหนก็รับฟังจนจบ ช่วยคิดทางเลือกโดยไม่ตัดสิน'],['ขยัน ตอบไว','ตอบข้อความไวมาก และแจ้งข่าวสำคัญของสาขาให้ก่อนใครเสมอ']];
+const AVS=['นัดพบนักศึกษาในความดูแลทุกต้นภาคเรียน เพื่อวางแผนการลงทะเบียนด้วยกัน','ให้ส่งแผนการเรียนก่อนลงทะเบียนทุกครั้ง แล้วช่วยตรวจให้ครบตามหลักสูตร','มีกลุ่มแชตของนักศึกษาในความดูแล ถามได้ตลอด ไม่ต้องเกรงใจ','ชอบให้แวะมาคุยตัวต่อตัวที่ห้องพักอาจารย์มากกว่าคุยผ่านแชต','ติดตามผลการเรียนทุกกลางภาค ถ้าเกรดเริ่มตกจะชวนมาคุยทันที','แนะนำเรื่องฝึกงานและเส้นทางอาชีพได้ละเอียด มีรุ่นพี่ให้ติดต่อเยอะ'];
+const AVL=['กาแฟดำแก้วใหญ่','ต้นไม้เต็มห้องทำงาน','แมวที่บ้านสามตัว','หนังสือเก่ามือสอง','ดนตรีแจ๊ส','วิ่งรอบมหาวิทยาลัยตอนเช้า','ถ่ายภาพฟิล์ม','ทำขนมมาแจกนักศึกษา'];
+const avIni=n=>{const s=String(n||'').replace(/^(?:(?:Mr|Ms|Dr|Asst|Assoc|Prof)\.\s*)+/,'').replace(/^(?:(?:อ|ผศ|รศ|ศ|ดร|นพ|พญ|ทพ|ทญ|น\.สพ|สพ\.ญ|ภก|ภญ)\.)+/,'');return(s.replace(/^[เแโใไ]/,'')[0]||'?').toUpperCase()};
 function advView(){const p=S.me.profile;if(!fpP(p.fac,p.prog))return`<div class="note">เลือกคณะและสาขาในหน้าประวัติก่อน เพื่อดูอาจารย์ที่ปรึกษา <a href="#/me/profile">ไปที่หน้าประวัติ</a></div>`;
  const a=advGet();if(a.ld)return'<p class="mut">กำลังโหลดข้อมูลอาจารย์ที่ปรึกษา...</p>';
- const C=advCalc(),f=C.f,sel=S.avp===''||f.programs.some(x=>x.name==S.avp)?S.avp:p.prog,
-  L=Object.values(C.A).filter(x=>!sel||x.progs.includes(sel)).map(x=>({...x,sh:sel?x.list.filter(u=>u.prog==sel):x.list})).sort((x,y)=>(y.name==C.my)-(x.name==C.my)||y.sh.length-x.sh.length||x.name.localeCompare(y.name,'th')),
-  N=(C.R||[]).filter(u=>!sel||u.prog==sel).length,n=C.A[C.my]?C.A[C.my].list.length:0,
-  stu=u=>`<li${u.me?' class="me"':''}>${E(u.name)}${sel?'':` <small>· ${E(u.prog)}</small>`}${u.year?` <small>· ปี ${E(u.year)}</small>`:''}${u.me?' '+acTg('คุณ'):''}${u.edu&&u.edu!='กำลังศึกษา'?' '+acTg(E(u.edu)):''}</li>`;
- return`<h3 style="margin-top:0">อาจารย์ที่ปรึกษาของฉัน</h3><div class="card glass avm"><div class="av">${ic('user')}</div><div><b>${E(C.my||'–')}</b><small>อาจารย์ประจำ${E(f.th)}</small>${C.R?`<small>นักศึกษาในความดูแล ${n} คน</small>`:''}</div></div>
- ${a.ok?'':`<div class="note" style="margin-top:12px">${a.msg=='ไม่รู้จักคำสั่ง'?'ฐานข้อมูล (Apps Script) ยังเป็นเวอร์ชันเก่า จึงยังแสดงรายชื่อนักศึกษาในความดูแลไม่ได้ (ที่ปรึกษาด้านบนเป็นการจัดชั่วคราว) กรุณาวางโค้ดใหม่ แล้ว Deploy &gt; จัดการการทำให้ใช้งานได้ &gt; แก้ไข &gt; เวอร์ชันใหม่':'โหลดรายชื่อไม่ได้: '+E(a.msg)} <button type="button" class="btn s g" data-avr>ลองใหม่</button></div>`}
- <h3>อาจารย์ที่ปรึกษาใน${E(f.th)}</h3><p class="mut">อาจารย์ที่สอนในแต่ละสาขาเป็นที่ปรึกษาของนักศึกษาสาขานั้น ระบบจัดตามลำดับการสมัคร ให้ท่านที่ดูแลน้อยที่สุดรับคนถัดไป จำนวนนักศึกษาของแต่ละท่านจึงใกล้เคียงกัน</p>
- <label>สาขาวิชา<select data-avp><option value=""${sel?'':' selected'}>ทุกสาขาใน${E(f.th)}</option>${f.programs.map(x=>`<option value="${E(x.name)}"${x.name==sel?' selected':''}>${E(x.name)}</option>`).join('')}</select></label>
- ${C.R?`<dl class="kv"><div class="glass"><dt>นักศึกษา</dt><dd>${N} คน</dd></div><div class="glass"><dt>อาจารย์ที่ปรึกษา</dt><dd>${L.length} ท่าน</dd></div><div class="glass"><dt>เฉลี่ยต่อท่าน</dt><dd>${L.length?(N/L.length).toFixed(1):'–'} คน</dd></div></dl>`:''}
- <div class="list">${L.map(x=>`<details class="card glass"${x.name==C.my?' open':''}><summary><b>${E(x.name)}</b>${x.name==C.my?' '+acTg('ที่ปรึกษาของคุณ'):''}<small style="display:block">${C.R?`นักศึกษา ${x.sh.length} คน · `:''}${x.progs.length<3?x.progs.map(y=>'สาขา'+E(y)).join(', '):`ที่ปรึกษา ${x.progs.length} สาขา`}</small></summary>${C.R?(x.sh.length?`<ol class="avl">${x.sh.map(stu).join('')}</ol>`:'<p class="mut">ยังไม่มีนักศึกษาในความดูแล</p>'):'<p class="mut">รอฐานข้อมูลเวอร์ชันใหม่</p>'}</details>`).join('')}</div>`}
+ const C=advCalc(),f=C.f,pr=fpP(p.fac,p.prog),nm=C.my,h=acH(nm+'|ch'),t1=AVT[h%AVT.length],t2=AVT[(h%AVT.length+1+(h>>>5)%(AVT.length-1))%AVT.length],
+  X=((Object.values(pr.courses||{}).flat().find(c=>c[0]&&c[0]!='–')||[''])[0]).split(' ')[0],n=C.R&&C.A[nm]?C.A[nm].list.length:null,
+  cs=[];yrs(f,pr).forEach((Y,y)=>Y.forEach(c=>{if(!c[0]||c[0]=='–'||c[0].startsWith('GEN'))return;const s=[1,2,3].filter(k=>acTch(c[0],pr.name,k,pr.intl,c[1])==nm);if(!s.length||cs.some(x=>x.code==c[0]))return;cs.push({code:c[0],name:c[1],cr:acCr(c[2]),y:y+1,s,me:S.me.regs.some(r=>r.code==c[0]&&s.includes(+r.sec))})}));
+ const kv=[['สไตล์การดูแล',AVS[(h>>>9)%AVS.length]],['เวลาให้คำปรึกษา','วัน'+acDT[(h>>>13)%5]+' '+['09:00-11:00','13:00-15:00','15:30-17:00'][(h>>>16)%3]+' น.'],['ห้องพักอาจารย์','อาคาร'+(BD[X]||'เรียนรวม')+' ห้อง '+(X||'STU')+'-'+(500+(h>>>18)%40)],['เรื่องที่นักศึกษารู้กัน','ชอบ'+AVL[(h>>>21)%AVL.length]]].concat(n==null?[]:[['นักศึกษาในความดูแล',n+' คน']]);
+ return`<div class="avh"><span class="avi">${E(avIni(nm))}</span><div><small>อาจารย์ที่ปรึกษาของคุณ</small><b>${E(nm||'–')}</b><small>อาจารย์ประจำ${E(f.th)}</small><div class="avt">${acTg(E(t1[0]))} ${acTg(E(t2[0]))}</div></div></div>
+ ${a.ok?'':`<div class="note" style="margin-top:12px">${a.msg=='ไม่รู้จักคำสั่ง'?'ฐานข้อมูล (Apps Script) ยังเป็นเวอร์ชันเก่า อาจารย์ที่ปรึกษาที่แสดงอาจเปลี่ยนหลังอัปเดต กรุณาวางโค้ดใหม่ แล้ว Deploy เป็นเวอร์ชันใหม่':'โหลดข้อมูลไม่ได้: '+E(a.msg)} <button type="button" class="btn s g" data-avr>ลองใหม่</button></div>`}
+ <h3>นิสัยและสไตล์</h3><p class="avp">${E(t1[1])} ${E(t2[1])}</p>
+ <dl class="avd">${kv.map(([k,v])=>`<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>
+ <h3>วิชาที่สอนในสาขาของคุณ</h3>${cs.length?`<div class="avc">${cs.map(c=>`<div><span class="cd2">${E(c.code)}</span><div><b>${E(c.name)}</b><small>ปี ${c.y} · ${c.cr} หน่วยกิต · กลุ่ม ${c.s.join(', ')}</small></div>${c.me?acTg('คุณเรียนอยู่',' ok'):''}</div>`).join('')}</div>`:'<p class="mut">ยังไม่มีวิชาที่สอนในสาขานี้</p>'}`}
 
-/* ===== เมนูนักศึกษาแถบซ้าย (แสดงบนมือถือ/แท็บเล็ต ≤860px แบบระบบทะเบียน ส่วนจอคอมยังใช้แถบชิปเดิม) ===== */
+/* ===== เมนูนักศึกษาแบบระบบทะเบียน =====
+   มือถือ (≤640px): ปุ่มแถบ "เมนูนักศึกษา" ด้านบน แตะแล้วเมนูเลื่อนออกจากซ้าย เนื้อหาใช้ความกว้างเต็มจอ
+   แท็บเล็ต (641–860px): เมนูแถบซ้ายค้างไว้ · จอคอม: ใช้แถบชิปเดิม */
 const SBG=[['profile','gallery'],['reg','grade','fee'],['adv'],['cal','diary']];
-const sbNav=t=>{const L=Object.fromEntries(TABS.map(x=>[x[0],x[1]])),lb=k=>k=='reg'&&S.me.regs.length&&!S.re?'ตารางเรียนนักศึกษา':L[k],rest=TABS.map(x=>x[0]).filter(k=>!SBG.flat().includes(k));
- return`<nav class="sbm" aria-label="เมนูนักศึกษา"><div class="sbh"><svg viewBox="0 0 946 1100" aria-hidden="true"><use href="#logo"/></svg><b>บริการการศึกษา</b><small>SBU Registrar</small></div><a class="x" href="#/" data-out>ออกจากระบบ</a>${[...SBG,rest].map(g=>g.filter(k=>L[k])).filter(g=>g.length).map(g=>'<i class="gp"></i>'+g.map(k=>`<a${k==t?' class="on" aria-current="page"':''} href="#/me/${k}">${lb(k)}</a>`).join('')).join('')}</nav>`};
+const sbNav=t=>{const M=S.me,p=M.profile,L=Object.fromEntries(TABS.map(x=>[x[0],x[1]])),lb=k=>k=='reg'&&M.regs.length&&!S.re?'ตารางเรียนนักศึกษา':L[k],rest=TABS.map(x=>x[0]).filter(k=>!SBG.flat().includes(k)),st=M.status||'รอตรวจสอบ',ph=M.files&&M.files.photo;
+ return`<button type="button" class="sbt" data-sbt aria-label="เปิดเมนูนักศึกษา"><span class="sbb"><i></i><i></i><i></i></span><span class="sbl"><small>เมนูนักศึกษา</small><b>${lb(t)||''}</b></span></button><div class="sbo" data-sbt></div>
+ <nav class="sbm" aria-label="เมนูนักศึกษา"><div class="sbh"><svg viewBox="0 0 946 1100" aria-hidden="true"><use href="#logo"/></svg><b>บริการการศึกษา</b><small>STU Registrar</small></div>
+ <div class="sbu"><span class="sbp">${ph?`<img src="${E(ph)}" alt="">`:ic('user')}</span><span><b>${E(((p.firstTh||'')+' '+(p.lastTh||'')).trim()||'นักศึกษา')}</b><small>${E([p.prog,p.year&&'ปี '+p.year].filter(Boolean).join(' · '))}</small><em class="${st=='ยืนยันสถานะนักศึกษา'?'ok':''}">${E(st)}</em></span></div>
+ <a class="x" href="#/" data-out>ออกจากระบบ</a>${[...SBG,rest].map(g=>g.filter(k=>L[k])).filter(g=>g.length).map(g=>'<i class="gp"></i>'+g.map(k=>`<a${k==t?' class="on" aria-current="page"':''} href="#/me/${k}">${lb(k)}</a>`).join('')).join('')}</nav>`};
+const sbClose=()=>document.body.classList.remove('sbopen');
+addEventListener('hashchange',sbClose);addEventListener('keydown',e=>{if(e.key=='Escape')sbClose()});
 
-document.addEventListener('click',e=>{const t=e.target.closest('[data-kc],[data-kx],[data-avr]');if(!t)return;const a=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-kc],[data-kx],[data-avr],[data-sbt],.sbm a');if(!t)return;const a=t.dataset;
+ if(t.matches('.sbm a'))return sbClose();
+ if('sbt' in a)return document.body.classList.toggle('sbopen');
  if(a.kc)return ciOpen(a.kc,+a.ks||1,a.kt||'');
  if('kx' in a)return document.getElementById('kdl')?.close();
  if('avr' in a){S.av=0;V.me('adv')}});
-document.addEventListener('change',e=>{if(e.target.matches('[data-avp]')){S.avp=e.target.value;V.me('adv')}});
-if(LANG=='en')Object.assign(EN,{'อาจารย์ที่ปรึกษา':'Advisor','บริการการศึกษา':'Academic Services','ตารางเรียนนักศึกษา':'Class timetable','ค่าเทอม/สถานะ':'Fees / status','ตารางเรียนของรายวิชาที่ลงทะเบียนไว้แล้ว':'Timetable of registered courses','รหัสนักศึกษา':'Student ID','ชื่อ':'Name','สถานภาพ':'Status','หลักสูตร':'Program','อ. ที่ปรึกษา':'Advisor','รายวิชาที่ลงทะเบียน':'Registered courses','รหัสวิชา-กลุ่ม':'Code-Sec.','ชื่อรายวิชา':'Course title','รหัสวิชา':'Course code','สังกัด':'Offered by','หมวดวิชา':'Category','กลุ่มเรียน':'Section','รูปแบบการสอน':'Teaching format','วันและเวลาเรียน':'Class times','อาจารย์ผู้สอน':'Instructor','อาคาร/ห้องเรียน':'Building / room','เพื่อนร่วมกลุ่ม':'Classmates','หมวดวิชาศึกษาทั่วไป':'General Education','วิชาเฉพาะสาขา (วิชาหลัก)':'Major course','วิชาแกนของคณะ (วิชาหลัก)':'Faculty core course','วิชาเลือกเสรี':'Free elective','สำนักวิชาศึกษาทั่วไป':'School of General Education','วิชาเรียนรวมทุกคณะ':'Shared by all faculties','วิชาแกนของคณะ (ทุกสาขา)':'Faculty core (all majors)','ยังไม่ยืนยันการลงทะเบียน':'Not yet confirmed','เรียนสัปดาห์ละ 2 ครั้ง':'Meets twice a week','บรรยาย':'Lecture','บรรยายและปฏิบัติการ':'Lecture and lab','สตูดิโอ':'Studio','สตูดิโอ/โครงงาน':'Studio / project','ปฏิบัติการ':'Lab','ฝึกปฏิบัติ (คลินิก/ภาคสนาม)':'Practicum (clinic / field)','ฝึกงาน/สหกิจศึกษา':'Internship / co-op','อาจารย์ที่ปรึกษาของฉัน':'My advisor','ที่ปรึกษาของคุณ':'Your advisor','คุณ':'You','ลองใหม่':'Try again','ยังไม่มีนักศึกษาในความดูแล':'No advisees yet','กำลังโหลด...':'Loading...','กำลังโหลดข้อมูลอาจารย์ที่ปรึกษา...':'Loading advisor data...','เฉลี่ยต่อท่าน':'Average per advisor','วัน/เวลา':'Day/Time','* ข้อมูลที่ปรากฏในตารางเรียนประกอบด้วย รหัสวิชา-กลุ่ม (จำนวนหน่วยกิต) กลุ่ม, ห้องเรียน ตามลำดับ · แตะรหัสวิชาเพื่อดูรายละเอียด':'* Each class shows code-section, (credits) section, room · tap a course code for details'});
+if(LANG=='en')Object.assign(EN,{'อาจารย์ที่ปรึกษา':'Advisor','บริการการศึกษา':'Academic Services','ตารางเรียนนักศึกษา':'Class timetable','ค่าเทอม/สถานะ':'Fees / status','ตารางเรียนของรายวิชาที่ลงทะเบียนไว้แล้ว':'Timetable of registered courses','รหัสนักศึกษา':'Student ID','ชื่อ':'Name','สถานภาพ':'Status','หลักสูตร':'Program','อ. ที่ปรึกษา':'Advisor','รายวิชาที่ลงทะเบียน':'Registered courses','รหัสวิชา-กลุ่ม':'Code-Sec.','ชื่อรายวิชา':'Course title','รหัสวิชา':'Course code','สังกัด':'Offered by','หมวดวิชา':'Category','กลุ่มเรียน':'Section','รูปแบบการสอน':'Teaching format','วันและเวลาเรียน':'Class times','อาจารย์ผู้สอน':'Instructor','อาคาร/ห้องเรียน':'Building / room','เพื่อนร่วมกลุ่ม':'Classmates','หมวดวิชาศึกษาทั่วไป':'General Education','วิชาเฉพาะสาขา (วิชาหลัก)':'Major course','วิชาแกนของคณะ (วิชาหลัก)':'Faculty core course','วิชาเลือกเสรี':'Free elective','สำนักวิชาศึกษาทั่วไป':'School of General Education','วิชาเรียนรวมทุกคณะ':'Shared by all faculties','วิชาแกนของคณะ (ทุกสาขา)':'Faculty core (all majors)','ยังไม่ยืนยันการลงทะเบียน':'Not yet confirmed','เรียนสัปดาห์ละ 2 ครั้ง':'Meets twice a week','บรรยาย':'Lecture','บรรยายและปฏิบัติการ':'Lecture and lab','สตูดิโอ':'Studio','สตูดิโอ/โครงงาน':'Studio / project','ปฏิบัติการ':'Lab','ฝึกปฏิบัติ (คลินิก/ภาคสนาม)':'Practicum (clinic / field)','ฝึกงาน/สหกิจศึกษา':'Internship / co-op','อาจารย์ที่ปรึกษาของฉัน':'My advisor','ที่ปรึกษาของคุณ':'Your advisor','คุณ':'You','ลองใหม่':'Try again','ยังไม่มีนักศึกษาในความดูแล':'No advisees yet','กำลังโหลด...':'Loading...','กำลังโหลดข้อมูลอาจารย์ที่ปรึกษา...':'Loading advisor data...','นิสัยและสไตล์':'Personality & style','วิชาที่สอนในสาขาของคุณ':'Courses taught in your major','อาจารย์ที่ปรึกษาของคุณ':'Your advisor','สไตล์การดูแล':'Advising style','เวลาให้คำปรึกษา':'Office hours','ห้องพักอาจารย์':'Office','เรื่องที่นักศึกษารู้กัน':'Fun fact','นักศึกษาในความดูแล':'Advisees','คุณเรียนอยู่':'You are enrolled','เมนูนักศึกษา':'Student menu','วัน/เวลา':'Day/Time','* ข้อมูลที่ปรากฏในตารางเรียนประกอบด้วย รหัสวิชา-กลุ่ม (จำนวนหน่วยกิต) กลุ่ม, ห้องเรียน ตามลำดับ · แตะรหัสวิชาเพื่อดูรายละเอียด':'* Each class shows code-section, (credits) section, room · tap a course code for details'});
 function calView(){const C=[...S.me.cal].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),td=acDay(),[y,m]=(S.cm||(S.cm=td.slice(0,7))).split('-').map(Number),f=new Date(y,m-1,1),iso=d=>new Intl.DateTimeFormat('en-CA').format(d),mv=k=>iso(new Date(y,m-1+k,1)).slice(0,7),n=C.filter(x=>x.party&&x.done).length,lv=1+(n/3|0),e=S.ce&&C.find(x=>x.id==S.ce)||{},kd=e.id?acKd(e):'a',dd=x=>Math.round((new Date(x.date+'T00:00:00')-new Date(td+'T00:00:00'))/864e5),rm=C.filter(x=>dd(x)>=0&&dd(x)<=7&&(dd(x)==0||acKd(x)=='i'));
  setTimeout(()=>{const d=$('#cdl');if(!d||!S.cs||d.open)return;d.showModal();d.onclose=()=>{S.cs=S.ce=0};d.onclick=v=>{if(v.target==d)d.close()}});
  return`<div class="note"><b>ตี้เลเวล ${lv} · ${acLv[Math.min(lv-1,acLv.length-1)]}</b><div class="prog"><i style="width:${n%3*100/3}%"></i></div><small>ไปตี้แล้ว ${n} ครั้ง · อีก ${3-n%3} ตี้ขึ้นเลเวลถัดไป</small></div>${rm.length?`<div class="note" style="margin-top:12px"><b>แจ้งเตือน</b>${rm.map(x=>`<div>${dd(x)?`<span>อีก ${dd(x)} วัน</span>`:'<span>วันนี้</span>'} · ${E(acTt(x))}</div>`).join('')}</div>`:''}
