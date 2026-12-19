@@ -110,6 +110,8 @@ footer .wrap{display:flex;gap:14px;align-items:center}footer svg{width:46px;heig
 .cw{max-width:1360px;margin:auto;padding:0 clamp(16px,3vw,32px)}
 body.home::before{display:none}.pg{padding-top:112px}
 header.cuh{padding:0}
+/* มือถือ: แบนเนอร์บนสุดสูงขึ้น (ครอปขอบซ้ายขวาเล็กน้อย) และซ่อนปุ่มลูกศร */
+@media(max-width:640px){.bn.top .bs img{aspect-ratio:2.4/1;height:auto;object-fit:cover;object-position:center}.bn.top .ctl{display:none}.bn.top{padding-bottom:0}}
 /* ---------- ยอดผู้เข้าชมเว็บไซต์ (หน้าแรก) ---------- */
 .vc{background:#fde3ee;padding:clamp(28px,4vw,48px) 0}
 .vcb{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap}
