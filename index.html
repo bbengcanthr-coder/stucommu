@@ -735,6 +735,18 @@ footer.cf{padding-bottom:calc(env(safe-area-inset-bottom) + 32px)}
 .cbl h3{font-size:clamp(1.05rem,1.4vw,1.18rem);font-weight:600;line-height:1.4}
 .cbl small{display:block;margin-top:4px;font-size:.84rem;line-height:1.5;color:var(--gr)}.cbl .cbn{color:var(--rose2);font-weight:500}
 @media(max-width:640px){.cbl li{grid-template-columns:2.6rem minmax(0,1fr);gap:0 10px;padding:16px 0}.cbl .no{font-size:1.3rem}.cbf button{padding:0 15px;font-size:.9rem}.cbh h3{order:1}.cbh em{order:2}.cbh>span{order:3;flex-basis:100%}}
+.cbm{margin-top:10px}
+.cbm summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:.92rem;font-weight:500;color:var(--rose);cursor:pointer;list-style:none}
+.cbm summary::-webkit-details-marker{display:none}
+.cbm summary::after{content:"";width:8px;height:8px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s,margin .2s}
+.cbm[open] summary::after{margin-top:4px;transform:rotate(225deg)}
+.cbm>div{margin-top:4px;padding:2px 0 2px 16px;border-left:2px solid var(--blush)}
+.cbm h4{margin:16px 0 4px;font-size:.95rem;font-weight:600;line-height:1.5;color:var(--rose2)}
+.cbm h4:first-child{margin-top:0}
+.cbm p{font-size:.93rem;line-height:1.8;color:#3a3940}
+.cbm ul{margin:0;padding-left:1.2em;font-size:.93rem;line-height:1.8;color:#3a3940}
+.cbm p+ul,.cbm ul+p{margin-top:6px}
+.cbl .cbm li{display:list-item;padding:0 0 4px;border:0}
 /* ---------- ผู้บริหาร (ต่อท้ายผังองค์กร) ---------- */
 .exh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);margin-bottom:clamp(52px,6vw,88px)}
 .exh>div{padding-top:22px;border-top:1px solid var(--lc)}
@@ -1964,6 +1976,47 @@ const CB_L=[
  ['ชมรม|อาสาสมัคร|ทางการแพทย์|และ|สาธารณสุข','Medical & Public Health Volunteer Club',3],
  ['ชมรม|ทุนการศึกษา|และ|ส่งเสริมโอกาส|ทางการศึกษา','Education & Scholarship Outreach Club',3],
  ['ชมรม|ช่วยเหลือสัตว์|และ|สวัสดิภาพสัตว์','Animal Welfare & Rescue Club',3]];
+/* รายละเอียดแบบกดลูกศรเปิดอ่าน (ใส่ได้ทุกชมรม โดยใช้ชื่ออังกฤษเป็นคีย์)
+   q = ข้อความบนปุ่ม · s = [หัวข้อ, เนื้อหา...] · ข้อความ = ย่อหน้า · [ข้อ, ข้อ] = รายการ */
+const CB_MORE={'Elite Burapha Club':{
+ th:{q:'ชมรมอีลิทบูรพาคืออะไร',s:[
+  ['เกี่ยวกับชมรม',
+   'ชมรมอีลิทบูรพารวบรวมนักศึกษาที่มีฐานะมารวมตัวกัน เพื่อเป็นกลุ่มตัวแทนของมหาวิทยาลัยในการเจรจาและเชื่อมโยงโครงข่ายธุรกิจ'],
+  ['ภารกิจของชมรม',
+   'เสาะหาบริษัทเข้ามาสนับสนุนนักศึกษามหาวิทยาลัยสี่ทิศบูรพา โดยตั้งเป้าให้นักศึกษามีงานทำ 100%',
+   'สมาชิกนำเครือข่ายธุรกิจของครอบครัวและทักษะของตนเองมาเปิดประตูสู่บริษัทต่าง ๆ เพื่อให้โอกาสส่งต่อไปถึงเพื่อนนักศึกษาทั้งมหาวิทยาลัย'],
+  ['คุณสมบัติผู้สมัคร',[
+   'ครอบครัวมีฐานะ มีทรัพย์สินมากกว่า 10 ล้านบาท เพราะงานของชมรมต้องอาศัยเครือข่ายธุรกิจ และการออกงานพบปะกับผู้บริหารของบริษัทต่าง ๆ',
+   'มีวาทศิลป์ในการเจรจาที่ดี เพราะต้องโน้มน้าวให้บริษัทเชื่อมั่นและตกลงสนับสนุน',
+   'พูดได้มากกว่า 3 ภาษา เพื่อเจรจากับบริษัทไทยและบริษัทต่างชาติได้โดยตรง',
+   'มีไหวพริบ เพราะสถานการณ์บนโต๊ะเจรจาเปลี่ยนได้ตลอดเวลา',
+   'คิดคำนวณได้ดี เพื่อประเมินข้อเสนอและผลประโยชน์ของทั้งสองฝ่าย']],
+  ['เข้าแล้วออกได้ไหม',
+   'ออกได้ สมาชิกลาออกจากชมรมได้'],
+  ['กรณีถูกเชิญออก',
+   'สมาชิกทุกคนเป็นตัวแทนของมหาวิทยาลัยต่อหน้าบริษัทภายนอก จึงต้องรักษาคุณสมบัติไว้ตลอดการเป็นสมาชิก นักศึกษาจะถูกเชิญออกในกรณีต่อไปนี้',[
+   'มีคุณสมบัติไม่ตรงตามข้อกำหนดของชมรม',
+   'ครอบครัวของนักศึกษาล้มละลาย ซึ่งทำให้ไม่ตรงตามคุณสมบัติด้านฐานะ และอาจกระทบต่อความเชื่อมั่นของบริษัทคู่เจรจา']]]},
+ en:{q:'What is the Elite Burapha Club?',s:[
+  ['About the club',
+   'The Elite Burapha Club brings together students from well-off families to represent the university in negotiations and in building business networks.'],
+  ['Mission',
+   'To find companies that will support Si Thit Burapha students, with the goal of 100% graduate employment.',
+   "Members use their family business networks and their own skills to open doors to companies, so that the opportunities reach students across the whole university."],
+  ['Requirements',[
+   "Family assets over 10 million baht, because the club's work relies on business networks and on attending events with company executives.",
+   'Persuasive negotiation skills, to win companies\u2019 confidence and support.',
+   'Speaks more than 3 languages, to negotiate directly with Thai and foreign companies.',
+   'Quick-witted, because a negotiation can change at any moment.',
+   'Good with numbers, to weigh offers and the benefits to both sides.']],
+  ['Can members leave?',
+   'Yes. Members may resign from the club.'],
+  ['Removal from the club',
+   'Every member represents the university to outside companies, so the requirements must be met for as long as they belong to the club. A student will be asked to leave in these cases:',[
+   "The student does not meet the club's requirements.",
+   "The student's family goes bankrupt. The financial requirement is then no longer met, and partner companies' confidence may be affected."]]]}}};
+const cbMore=x=>{const m=CB_MORE[x[1]];if(!m)return'';const d=UEN?m.en:m.th,t=v=>UEN?E(v):T(E(v));
+ return`<details class="cbm"><summary>${t(d.q)}</summary><div>${d.s.map(([h,...b])=>`<h4>${t(h)}</h4>${b.map(v=>Array.isArray(v)?`<ul>${v.map(i=>`<li>${t(i)}</li>`).join('')}</ul>`:`<p>${t(v)}</p>`).join('')}`).join('')}</div></details>`};
 if(UEN)CB_L.forEach(x=>{EN[P(x[0])]=x[1]});
 V.clubs=()=>{const L=CB_L,n=L.length,t=UEN?{
   ey:'Student Clubs',h:'Si Thit Burapha University Clubs',
@@ -1983,7 +2036,7 @@ V.clubs=()=>{const L=CB_L,n=L.length,t=UEN?{
   ${head(t.hey,t.ht,t.hp)}
   <div class="cbf rv" role="group" aria-label="${t.lb}"><button type="button" data-cbf="all" aria-pressed="true">${t.all}<b>${n}</b></button>${CB_G.map((g,i)=>`<button type="button" data-cbf="${i}" aria-pressed="false">${gn(g)}<b>${cnt(i)}</b></button>`).join('')}</div>
   <div class="cbs">${CB_G.map((g,i)=>`<div class="cbg rv" data-g="${i}"><div class="cbh"><h3>${gn(g)}</h3>${UEN?'':`<span class="mo">${g[1]}</span>`}<em>${cnt(i)} ${t.u}</em></div>
-   <ol class="cbl">${L.map((x,k)=>x[2]==i?`<li><span class="no">${String(k+1).padStart(2,'0')}</span><div><h3>${UEN?E(x[1]):T(x[0])}</h3>${UEN?'':`<small>${E(x[1])}</small>`}${x[3]?`<small class="cbn">${UEN?E(x[3][1]):T(x[3][0])}</small>`:''}</div></li>`:'').join('')}</ol></div>`).join('')}</div>
+   <ol class="cbl">${L.map((x,k)=>x[2]==i?`<li><span class="no">${String(k+1).padStart(2,'0')}</span><div><h3>${UEN?E(x[1]):T(x[0])}</h3>${UEN?'':`<small>${E(x[1])}</small>`}${x[3]?`<small class="cbn">${UEN?E(x[3][1]):T(x[3][0])}</small>`:''}${cbMore(x)}</div></li>`:'').join('')}</ol></div>`).join('')}</div>
  </div></section>
  <section class="ucl">${ubg(3)}<svg class="wm2" viewBox="0 0 946 1100" aria-hidden="true"><use href="#logo"/></svg><div class="uw rv"><span class="ey"><span>Si Thit Burapha University</span></span><h2>${T(t.end)}</h2>
   <div class="bb"><a class="ob" href="#/about">${U.sEnd[2]}${ic('arrow')}</a><a class="ob" href="#/">${t.home}${ic('arrow')}</a></div></div></section></div>`);usInit()};
