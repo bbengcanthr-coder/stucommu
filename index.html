@@ -1958,6 +1958,7 @@ const CB_L=[
  ['ชมรม|เศรษฐศาสตร์|และ|การลงทุน','Economics & Investment Club',0],
  ['ชมรม|กฎหมาย|และ|นิติศาสตร์','Law & Legal Studies Club',0],
  ['ชมรม|ผู้ประกอบการ|และ|นวัตกรรม|ธุรกิจ','Entrepreneurship & Business Innovation Club',0],
+ ['ชมรม|อีลิท|บูรพา','Elite Burapha Club',0,['ต้องระบุมูลค่าทรัพย์สินของครอบครัวในประวัติ และต้องมากกว่า 10 ล้านบาท','Family assets over 10 million baht, to be stated in the profile']],
  ['ชมรม|ศิลปะ ดนตรี และ|สุนทรียศาสตร์','Fine Arts, Music & Aesthetics Club',1],
  ['ชมรม|ไวน์|และ|วัฒนธรรม|การรับประทาน|อาหาร','Gastronomy & Culinary Culture Club',1],
  ['ชมรม|แฟชั่น|และ|การออกแบบ','Fashion & Design Society',1],
@@ -1965,7 +1966,6 @@ const CB_L=[
  ['ชมรม|ดนตรีคลาสสิก|และ|วงออร์เคสตรา','Classical Music & Orchestra Club',1],
  ['ชมรม|การเต้นรำ|และ|ศิลปะการแสดง','Dance & Performing Arts Club',1],
  ['ชมรม|จัดดอกไม้|และ|สวน','Flower Arrangement & Gardening Club',1],
- ['ชมรม|อีลิท|บูรพา','Elite Burapha Club',1,['ต้องระบุมูลค่าทรัพย์สินของครอบครัวในประวัติ และต้องมากกว่า 10 ล้านบาท','Family assets over 10 million baht, to be stated in the profile']],
  ['ชมรม|กีฬาขี่ม้า|โปโล','Equestrian Polo Club',2],
  ['ชมรม|ว่ายน้ำ','Swimming Club',2],
  ['ชมรม|ฟุตบอล|และ|บาสเกตบอล','Football & Basketball Club',2],
@@ -1996,7 +1996,10 @@ const CB_MORE={'Elite Burapha Club':{
   ['กรณีถูกเชิญออก',
    'สมาชิกทุกคนเป็นตัวแทนของมหาวิทยาลัยต่อหน้าบริษัทภายนอก จึงต้องรักษาคุณสมบัติไว้ตลอดการเป็นสมาชิก นักศึกษาจะถูกเชิญออกในกรณีต่อไปนี้',[
    'มีคุณสมบัติไม่ตรงตามข้อกำหนดของชมรม',
-   'ครอบครัวของนักศึกษาล้มละลาย ซึ่งทำให้ไม่ตรงตามคุณสมบัติด้านฐานะ และอาจกระทบต่อความเชื่อมั่นของบริษัทคู่เจรจา']]]},
+   'ครอบครัวของนักศึกษาล้มละลาย ซึ่งทำให้ไม่ตรงตามคุณสมบัติด้านฐานะ และอาจกระทบต่อความเชื่อมั่นของบริษัทคู่เจรจา']],
+  ['หมายเหตุ',
+   'ถึงจะอยู่ชมรมนี้ นักศึกษาก็ไม่ได้มีอภิสิทธิ์เหนือนักศึกษาคนอื่น',
+   'การเข้าชมรมนี้ถือเป็นความสมัครใจ']]},
  en:{q:'What is the Elite Burapha Club?',s:[
   ['About the club',
    'The Elite Burapha Club brings together students from well-off families to represent the university in negotiations and in building business networks.'],
@@ -2014,7 +2017,10 @@ const CB_MORE={'Elite Burapha Club':{
   ['Removal from the club',
    'Every member represents the university to outside companies, so the requirements must be met for as long as they belong to the club. A student will be asked to leave in these cases:',[
    "The student does not meet the club's requirements.",
-   "The student's family goes bankrupt. The financial requirement is then no longer met, and partner companies' confidence may be affected."]]]}}};
+   "The student's family goes bankrupt. The financial requirement is then no longer met, and partner companies' confidence may be affected."]],
+  ['Note',
+   'Members of this club have no special privileges over other students.',
+   'Joining the club is voluntary.']]}}};
 const cbMore=x=>{const m=CB_MORE[x[1]];if(!m)return'';const d=UEN?m.en:m.th,t=v=>UEN?E(v):T(E(v));
  return`<details class="cbm"><summary>${t(d.q)}</summary><div>${d.s.map(([h,...b])=>`<h4>${t(h)}</h4>${b.map(v=>Array.isArray(v)?`<ul>${v.map(i=>`<li>${t(i)}</li>`).join('')}</ul>`:`<p>${t(v)}</p>`).join('')}`).join('')}</div></details>`};
 if(UEN)CB_L.forEach(x=>{EN[P(x[0])]=x[1]});
